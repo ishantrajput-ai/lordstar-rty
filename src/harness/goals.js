@@ -4,6 +4,7 @@
 // the wood in the bag and the time left. It answers in plain words, saying what it changed and why.
 import { castle, cottage, fitCastle, materials } from '../build/blueprint.js';
 import { RECIPES, RAW, generic, countOf } from './knowledge.js';
+import { HOUSE_PLAN } from '../tasks.js';
 
 export const CRAFTABLE = [...Object.keys(RECIPES), ...Object.keys(RAW)];
 
@@ -29,6 +30,9 @@ export function goalPrompt(text, { inventory, secondsLeft, current }) {
     { role: 'system', content: 'You control a Minecraft player. The player just gave you a new instruction mid-game. Turn it into ONE goal. '
       + 'Structures you can build: "house" (a 5x5 wooden cottage with a door) or "castle" (a small wooden castle: corner towers, walls, '
       + 'a gate, battlements; you choose size 5 or 7, wall_height 2-4, towers and battlements true/false; "small" means size 5). '
+      + 'The player may write Hinglish: "banao" = build, "ghar" = house, "qila" = castle, "chota" = small, "bada" = big, '
+      + '"chhodo" / "rehne do" / "mat banao" = cancel that thing, "wapas" = back to. When the player cancels one thing and asks for '
+      + 'another, the goal is the NEW thing. '
       + `Items you can make: ${CRAFTABLE.join(', ')}. If the request is something else, kind "unclear" or structure "other". `
       + 'Reply with JSON only: {"thought": "<one short sentence>", "kind": "structure|item|unclear", "structure": "house|castle|other", '
       + '"item": "...", "size": 5, "wall_height": 3, "towers": true, "battlements": true, "reply": "<one short sentence to the player>"}' },
@@ -36,21 +40,56 @@ export function goalPrompt(text, { inventory, secondsLeft, current }) {
   ];
 }
 
+// What the player is dropping does not count: "forget the house, build a castle", "castle chhodo, ghar banao".
+const DROP_BEFORE = /\b(forget|cancel|stop|skip|instead of|not|no more|don't build|dont build|mat)\s+(the\s+|a\s+|that\s+)?(\w+)/g;
+const DROP_AFTER = /(\w+)\s+(chhodo|chodo|choddo|chhod do|chod do|rehne do|rahne do|mat banao|cancel|nahi)\b/g;
+const CASTLE_WORDS = /castle|fort|qila|kila/;
+const HOUSE_WORDS = /house|home|hut|ghar|cottage/;
+
+/** The structures the player is explicitly dropping ("castle rehne do" -> castle). */
+export function droppedStructures(text) {
+  const t = String(text).toLowerCase();
+  const out = new Set();
+  for (const re of [DROP_BEFORE, DROP_AFTER]) {
+    for (const m of t.matchAll(re)) {
+      const word = re === DROP_BEFORE ? m[3] : m[1];
+      if (CASTLE_WORDS.test(word)) out.add('castle');
+      if (HOUSE_WORDS.test(word)) out.add('house');
+    }
+  }
+  return out;
+}
+
 /** If the model does not answer in time, a plain reading of the words (so an instruction is never lost). */
 export function fallbackParse(text) {
-  const t = String(text).toLowerCase();
-  if (/castle|fort|qila|kila/.test(t)) return { kind: 'structure', structure: 'castle', size: /big|large|bada/.test(t) ? 7 : 5, thought: 'read from the words' };
-  if (/house|home|hut|ghar|cottage/.test(t)) return { kind: 'structure', structure: 'house', thought: 'read from the words' };
+  const t = String(text).toLowerCase().replace(DROP_BEFORE, ' ').replace(DROP_AFTER, ' ');
+  if (CASTLE_WORDS.test(t)) return { kind: 'structure', structure: 'castle', size: /big|large|bada/.test(t) ? 7 : 5, thought: 'read from the words' };
+  if (HOUSE_WORDS.test(t)) return { kind: 'structure', structure: 'house', thought: 'read from the words' };
   const item = CRAFTABLE.find((k) => t.includes(k.replace('_', ' ')) || t.includes(k));
   if (item) return { kind: 'item', item, thought: 'read from the words' };
   return { kind: 'unclear', thought: 'could not tell what to do' };
 }
 
 /**
+ * The model's reading, checked against the words. A small model can miss a cancel ("castle rehne do, wapas ghar banao"
+ * read as "build the castle", seen live on 2 Dec): if it picked the very structure the player is dropping, or said
+ * "unclear" while the words name something we can do, the plain reading of the words wins. Returns {reading, overruled}.
+ */
+export function checkReading(parsed, text) {
+  const words = fallbackParse(text);
+  if (!parsed?.kind) return { reading: words, overruled: null };
+  if (parsed.kind === 'unclear' && words.kind !== 'unclear') return { reading: words, overruled: 'the model was unsure; read from the words' };
+  if (parsed.kind === 'structure' && droppedStructures(text).has(parsed.structure) && words.kind !== 'unclear' && words.structure !== parsed.structure) {
+    return { reading: words, overruled: `the model read "${parsed.structure}", but the player is dropping the ${parsed.structure}` };
+  }
+  return { reading: parsed, overruled: null };
+}
+
+/**
  * Decide what the instruction becomes. Returns {accepted, goal, label, notes, reply}.
  * goal: {type:'structure', name, plan} | {type:'item', item}.
  */
-export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinity } = {}) {
+export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinity, current = 'the current goal' } = {}) {
   const say = (s) => String(s || '').trim();
   const logs = countOf(inventory, 'log');
   const planks = countOf(inventory, 'planks');
@@ -58,12 +97,12 @@ export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinit
     const { plan, notes, estimateS } = fitCastle(parsed, { have: { logs, planks }, secondsLeft });
     const m = materials(plan);
     const d = plan.design;
-    const label = `a small castle ${d.size}x${d.size}: ${d.towerExtra ? 'log towers at the corners' : 'log corner posts'}, walls ${d.wallHeight} high, a gate${d.battlements ? ', battlements' : ''}`;
+    const label = `a ${d.size > 5 ? "big" : "small"} castle ${d.size}x${d.size}: ${d.towerExtra ? 'log towers at the corners' : 'log corner posts'}, walls ${d.wallHeight} high, a gate${d.battlements ? ', battlements' : ''}`;
     const need = `${m.frame} logs for the towers and ${m.planks} planks (${plan.blocks.length} blocks); in the bag: ${logs} logs, ${planks} planks`;
     return { accepted: true, goal: { type: 'structure', name: 'castle', plan }, label, notes, reply: `${say(parsed.reply) || 'Switching to a castle.'} Design: ${label}. Needs ${need}. About ${estimateS} s.` };
   }
   if (parsed?.kind === 'structure' && parsed.structure === 'house') {
-    const plan = cottage({ width: 5, depth: 5, height: 3 });
+    const plan = HOUSE_PLAN; // the task's own house: going back to it counts its milestones (house_walls ... house_door)
     return { accepted: true, goal: { type: 'structure', name: 'house', plan }, label: 'the 5x5 cottage', notes: [], reply: `${say(parsed.reply) || 'Building the cottage.'} Design: the 5x5 cottage (log pillars, windows, pyramid roof, door).` };
   }
   if (parsed?.kind === 'item') {
@@ -72,13 +111,13 @@ export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinit
       return { accepted: true, goal: { type: 'item', item }, label: `get ${item.replaceAll('_', ' ')}`, notes: [], reply: `${say(parsed.reply) || 'On it.'} New goal: ${item.replaceAll('_', ' ')}.` };
     }
   }
-  const what = parsed?.structure === 'other' || parsed?.kind === 'item' ? `"${text}"` : 'that';
   return {
     accepted: false,
     goal: null,
     label: null,
     notes: [],
-    reply: `I can't do ${what} yet. I can build a house or a small castle, or make: ${CRAFTABLE.map((k) => k.replaceAll('_', ' ')).join(', ')}. Carrying on with the current goal.`,
+    // honest and short (it is read aloud on the replay): never the model's own reply here, which may promise the impossible
+    reply: `I can't do "${String(text).slice(0, 60)}": I have no blueprint or recipe for it. I can build a house or a castle, or craft tools. Still on: ${current}.`,
   };
 }
 

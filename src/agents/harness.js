@@ -7,7 +7,7 @@ import { readState, distance } from '../bot/state.js';
 import { hasReachable, houseStatus, runSkill } from '../bot/skills.js';
 import { actionsFor, executeStep, toAction } from './shared.js';
 import { taskFor, TASKS } from '../tasks.js';
-import { GOAL_SCHEMA, decideGoal, fallbackParse, goalPrompt } from '../harness/goals.js';
+import { GOAL_SCHEMA, checkReading, decideGoal, goalPrompt } from '../harness/goals.js';
 import { countOf, describeStep, planFor, generic, RAW, RECIPES, simulate } from '../harness/knowledge.js';
 import { MilestoneTracker } from '../classifier.js';
 import { actionKey, completeIntent, postcheck, precheck, repair } from '../harness/verifier.js';
@@ -111,10 +111,10 @@ export async function runHarness({ bot, cfg, log, classifier, tracker, deadline,
       host: cfg.ollamaHost, model: cfg.model, schema: GOAL_SCHEMA, timeoutMs: Math.max(1000, Math.min(20000, deadline - Date.now())),
       messages: goalPrompt(msg.text, { inventory: now.inventory, secondsLeft, current: goalName(tracker) }),
     }).catch(() => null);
-    const parsed = asked?.parsed && asked.parsed.kind ? asked.parsed : fallbackParse(msg.text);
-    // the model said "unclear" but the words name something we can do: take the words
-    const reading = parsed.kind === 'unclear' && fallbackParse(msg.text).kind !== 'unclear' ? fallbackParse(msg.text) : parsed;
-    const d = decideGoal(reading, msg.text, { inventory: now.inventory, secondsLeft });
+    // the model proposes; the harness checks its reading against the words (a missed "rehne do" / "forget the X")
+    const { reading, overruled } = checkReading(asked?.parsed, msg.text);
+    const d = decideGoal(reading, msg.text, { inventory: now.inventory, secondsLeft, current: instruction?.label ?? (task.target === 'house' ? 'the 5x5 cottage' : 'the stone pickaxe') });
+    if (overruled) d.notes = [`reading corrected: ${overruled}`, ...d.notes];
     let planText = '';
     if (d.accepted) {
       goal = d.goal;

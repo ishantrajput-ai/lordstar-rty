@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { castle, materials, maxReach, REACH_LIMIT } from '../build/blueprint.js';
-import { decideGoal, fallbackParse } from './goals.js';
+import { checkReading, decideGoal, droppedStructures, fallbackParse } from './goals.js';
 import { planFor, describeStep } from './knowledge.js';
 import { emptyStatus } from '../tasks.js';
 
@@ -42,6 +42,7 @@ test('things it cannot do are refused plainly, and the current goal carries on',
   const no = decideGoal({ kind: 'structure', structure: 'other' }, 'build a spaceship', {});
   assert.equal(no.accepted, false);
   assert.match(no.reply, /can't do "build a spaceship"/);
+  assert.match(decideGoal({ kind: 'unclear' }, 'ek spaceship bana do', { current: 'a small castle 5x5' }).reply, /Still on: a small castle 5x5\./);
   const item = decideGoal({ kind: 'item', item: 'stone pickaxe' }, 'make a stone pickaxe', {});
   assert.deepEqual(item.goal, { type: 'item', item: 'stone_pickaxe' });
 });
@@ -60,4 +61,39 @@ test('switching to a castle reuses the wood in the bag: no door, no second axe, 
   assert.ok(!steps.some((s) => /door|axe/.test(s)), steps.join(' | '));
   // 16 tower logs + 42 planks: 20 planks held, 6 of the 10 logs become 24 planks, 4 logs stay for towers, 12 to chop
   assert.deepEqual(steps, ['craft(planks, 24)', 'collect(log, 12)', 'build(castle)']);
+});
+
+test('the word reading ignores what the player is dropping (English and Hinglish)', () => {
+  const s = (t) => fallbackParse(t).structure;
+  assert.equal(s('ghar chhodo, chota sa castle banao'), 'castle');
+  assert.equal(s('castle chhodo, ghar banao'), 'house');
+  assert.equal(s('forget the house, build a small castle'), 'castle');
+  assert.equal(s('forget the castle, build the house'), 'house');
+  assert.equal(s('build a castle instead of the house'), 'castle');
+  assert.equal(s('qila rehne do, wapas ghar banao'), 'house');
+  assert.equal(fallbackParse('bada castle banao').size, 7);
+  assert.equal(fallbackParse('build a spaceship').kind, 'unclear');
+});
+
+test('the harness overrules a model reading that keeps what the player is cancelling (seen live on 2 Dec)', () => {
+  const text = 'castle rehne do, wapas ghar banao';
+  assert.deepEqual([...droppedStructures(text)], ['castle']);
+  const r = checkReading({ kind: 'structure', structure: 'castle', size: 5, thought: 'build the castle first' }, text);
+  assert.equal(r.reading.structure, 'house');
+  assert.match(r.overruled, /dropping the castle/);
+  // a correct reading is left alone, including the model's own design choices
+  const ok = checkReading({ kind: 'structure', structure: 'castle', size: 7, wall_height: 4 }, 'forget the house, build a big castle');
+  assert.equal(ok.overruled, null);
+  assert.equal(ok.reading.wall_height, 4);
+  // no answer from the model: the words decide; "unclear" but the words name a structure: the words decide
+  assert.equal(checkReading(null, 'qila banao').reading.structure, 'castle');
+  assert.equal(checkReading({ kind: 'unclear' }, 'ghar banao').reading.structure, 'house');
+  // a refusal stays a refusal
+  assert.equal(checkReading({ kind: 'structure', structure: 'other' }, 'build a spaceship').reading.structure, 'other');
+});
+
+test('going back to the house means the task\'s own house, so its milestones count again', async () => {
+  const { HOUSE_PLAN } = await import('../tasks.js');
+  const d = decideGoal({ kind: 'structure', structure: 'house' }, 'castle rehne do, wapas ghar banao', {});
+  assert.equal(d.goal.plan, HOUSE_PLAN);
 });

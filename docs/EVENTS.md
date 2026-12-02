@@ -100,7 +100,11 @@ The player told the agent something mid-run (`npm run say -- "..."` or the in-ga
 `reply` (the agent's answer), `notes` (optional: what the harness changed in the asked design and why), `plan` (optional:
 the first plan steps), `model` (optional: the model's own reading, or null when it did not answer), `latency_ms`.
 In the harness an accepted instruction replaces the goal: the run ends `completed` when that goal is done (a structure
-verified block by block, or the item in the inventory). In naive mode the text is only passed to the model.
+verified block by block, or the item in the inventory). The model proposes the reading (English or Hinglish: "chota sa
+castle banao", "castle rehne do, wapas ghar banao"); the harness checks it against the words and overrules a reading that
+keeps what the player is cancelling (`notes` then starts with "reading corrected: ..."). In naive mode the text is only
+passed to the model, and the event has `accepted: false` (nothing turns it into a new goal). A refused request leaves
+the goal as it was and says so in `reply`.
 
 ### `run_end` (exactly one, last line)
 `reason` ("completed" | "timeout" | "died" | "aborted"), `milestones_reached` (int),
