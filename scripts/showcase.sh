@@ -3,6 +3,8 @@
 #   1) LLM only  2) LLM + Lordstar harness — same seed, a freshly generated world for each, the bot's view recorded.
 # Then open http://localhost:4000 to watch both side by side.
 # Usage: scripts/showcase.sh [task=pickaxe|house] [seed=2024] [time-limit-s]
+# SAY="ghar chhodo, chota sa castle banao" SAY_AT=25 : tell BOTH agents the same thing at the same second of their run
+# (a fair test of the mid-game change: the model alone gets the words too, as text).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if ! command -v node >/dev/null 2>&1 && [ -x "$HOME/.local/node/bin/node" ]; then export PATH="$HOME/.local/node/bin:$PATH"; fi
@@ -27,6 +29,16 @@ for MODE in naive harness; do
   bash server/reset-world.sh "$SEED"
   echo "==== ${MODE}: running (${TASK}, ${LIMIT}s limit, recording) ===="
   before="$(ls -1 "$OUT" 2>/dev/null | grep "^${MODE}-" || true)"
+  if [ -n "${SAY:-}" ]; then
+    # wait for this run's log to start (t = 0), then SAY_AT seconds of run time, then say it
+    ( for _ in $(seq 1 240); do
+        new="$(comm -13 <(echo "$before") <(ls -1 "$OUT" 2>/dev/null | grep "^${MODE}-" || true) | tail -1)"
+        [ -n "$new" ] && grep -q run_start "$OUT/$new/events.jsonl" 2>/dev/null && break
+        sleep 0.5
+      done
+      sleep "${SAY_AT:-25}"
+      node scripts/say.js "$SAY" || true ) &
+  fi
   VIEWER_MODE=first node src/run.js --mode "$MODE" --task "$TASK" --seed "$SEED" --run-index 1 \
     --time-limit-s "$LIMIT" --viewer-port 3007 --record --runs-dir "$OUT"
   id="$(comm -13 <(echo "$before") <(ls -1 "$OUT" | grep "^${MODE}-") | tail -1)"
