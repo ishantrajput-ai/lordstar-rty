@@ -1,0 +1,37 @@
+[
+  {
+    "id": "harness-1-20261202T124011",
+    "title": "Castle on request · LLM + Lordstar",
+    "note": "Recorded 2 Dec. 25 s in: \"ghar chhodo, chota sa castle banao\". Castle 58/58 verified."
+  },
+  {
+    "id": "naive-1-20261202T124305",
+    "title": "Castle on request · LLM only",
+    "note": "Same seed, same words at 25 s. The model alone has no planner or designer."
+  },
+  {
+    "id": "harness-5-20261202T164208",
+    "title": "Big castle mid-build · LLM + Lordstar",
+    "note": "\"ghar mat banao, ek bada qila banao\" while the house was going up. 7x7, 110 blocks."
+  },
+  {
+    "id": "harness-4-20261202T163748",
+    "title": "Castle, then back to the house",
+    "note": "\"castle rehne do, wapas ghar banao\". The cottage, 79/79 with its door."
+  },
+  {
+    "id": "harness-8-20261202T173933",
+    "title": "Cottage · LLM + Lordstar",
+    "note": "The plain task: a 5x5 cottage, 79 blocks, door hung from outside."
+  },
+  {
+    "id": "naive-1-20261130T082035",
+    "title": "Stone pickaxe · LLM only",
+    "note": "Measured batch, 30 Nov: the model alone never reached the stone pickaxe."
+  },
+  {
+    "id": "harness-1-20261130T082035",
+    "title": "Stone pickaxe · LLM + Lordstar",
+    "note": "Measured batch, 30 Nov: 6 of 6 steps."
+  }
+]

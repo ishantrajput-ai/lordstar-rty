@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lordstar · the harness that makes a free 9B model a reliable game agent</title>
+<meta name="description" content="Lordstar: an AI playtester harness. A free local 9B model plays Minecraft, takes new orders mid-game, and writes the developer's playtest report from what really happened.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="#top"><span class="mark"></span>LORDSTAR</a>
+  <div class="links"><a href="#replay">Replay</a><a href="#lab">Playtest Lab</a><a href="#harness">Harness</a><a href="#bias">Bias check</a><a class="gh" href="https://github.com/ishantrajput-ai/lordstar-rty">GitHub</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kicker">RTY Buildathon #2 · Track 01 · roadtoycmu</p>
+    <h1>Your game, played by AI.<br><span class="grad">Every patch. Every path.</span></h1>
+    <p class="lede">Lordstar is the harness that turns a free 9B model on a laptop into a reliable game agent. It plays the game, takes new orders mid-game in plain words, and hands the developer a playtest report built only from what really happened in the world.</p>
+    <div class="cta"><a class="btn primary" href="#lab">Generate a playtest report</a><a class="btn" href="#replay">Watch the castle order</a></div>
+    <div class="stats">
+      <div><b>134 s</b><span>castle on request, 58/58 blocks verified</span></div>
+      <div><b>0 / 3 → 3 / 3</b><span>model alone vs with Lordstar (stone pickaxe)</span></div>
+      <div><b>0</b><span>bias differences in 60 identity probes</span></div>
+    </div>
+  </div>
+  <div class="stage3d" id="stage3d">
+    <canvas id="voxels" width="900" height="760" aria-label="The blueprint the agent builds, drawn block by block"></canvas>
+    <div class="stage-ui">
+      <div class="seg" role="group" aria-label="Structure"><button data-plan="castle" aria-pressed="true">Castle</button><button data-plan="cottage">Cottage</button><button data-plan="bigcastle">Big castle</button></div>
+      <span class="counter" id="counter">0 / 0 blocks</span>
+    </div>
+    <p class="caption">The real blueprint the agent builds (from <code>src/build/blueprint.js</code>), placed in the order it verifies each block.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="problem">
+    <h2>A model alone is an unreliable player</h2>
+    <div class="five">
+      <div><b>Believes untrue things</b><span>"I can craft that"</span></div>
+      <div><b>Repeats what failed</b><span>no memory of the last try</span></div>
+      <div><b>Stalls while thinking</b><span>the world moves on</span></div>
+      <div><b>Assumes it worked</b><span>nothing changed</span></div>
+      <div><b>Busy, no progress</b><span>loops for minutes</span></div>
+    </div>
+    <p>Lordstar fixes all five with code around the model: <b>the model proposes every move; the harness checks, repairs, verifies and recovers.</b> The same log becomes the developer's playtest report.</p>
+  </div>
+</section>
+
+<section id="replay" class="section">
+  <h2>Same model. Same world. Same words at 25 s: <em>"ghar chhodo, chota sa castle banao"</em></h2>
+  <p class="sub">A real recorded pair from 2 Dec, replayed from its event logs. Drag the timeline or press play.</p>
+  <div class="duel">
+    <article class="side" id="side-left"></article>
+    <article class="side" id="side-right"></article>
+  </div>
+  <div class="transport"><button class="btn primary" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline"><span class="clock" id="clock">00:00</span><div class="seg" id="speed"><button data-s="4">4×</button><button data-s="8" aria-pressed="true">8×</button><button data-s="16">16×</button></div></div>
+</section>
+
+<section id="lab" class="section lab">
+  <div class="lab-head">
+    <div>
+      <p class="kicker">Playtest Lab</p>
+      <h2>One click from a play session to a developer's report</h2>
+      <p class="sub">Pick a real run, or drop the <code>events.jsonl</code> of your own run. The report is generated right here in your browser by the same code the agent uses (<code>src/report/playtest.js</code>). Nothing is estimated: every line points at an event.</p>
+    </div>
+  </div>
+  <div class="lab-grid">
+    <div class="runs" id="runs"></div>
+    <div class="drop" id="drop" tabindex="0"><b>Drop your events.jsonl</b><span>or click to choose a file · stays on your machine</span><input type="file" id="file" accept=".jsonl,.json,.txt" hidden></div>
+  </div>
+  <div class="report-wrap"><div class="report-bar"><span id="report-title">Choose a run above</span><button class="btn" id="download" disabled>Download report</button></div><iframe id="report" title="Playtest report" sandbox=""></iframe></div>
+</section>
+
+<section id="harness" class="section">
+  <h2>Agent = Model + Harness</h2>
+  <div class="loop">
+    <div class="node m">Model<span>qwen3.5:9b, local</span></div><i>→</i>
+    <div class="node">Repair<span>fix a wrong detail</span></div><i>→</i>
+    <div class="node">Precheck<span>recipes · tools · plan · repeats</span></div><i>→</i>
+    <div class="node">Skill<span>collect · craft · build</span></div><i>→</i>
+    <div class="node w">Game world</div><i>→</i>
+    <div class="node">Postcheck<span>what REALLY changed?</span></div><i>→</i>
+    <div class="node">Stuck ladder<span>+ notebook</span></div>
+  </div>
+  <div class="cards4">
+    <div><b>Tools</b><p>Skills the model calls: collect, craft, place, explore, build. A structure is placed and read back block by block.</p></div>
+    <div><b>Memory</b><p>A notebook that survives runs: lessons, proven skill sequences, where the resources were.</p></div>
+    <div><b>Loop</b><p>Propose → repair → precheck → act → postcheck → recover. Think-ahead decides the next move while the body is still moving.</p></div>
+    <div><b>Guardrails</b><p>Futile moves vetoed before they cost time. Nothing counts unless the world shows it. Impossible requests refused in plain words. A human can redirect it any time.</p></div>
+  </div>
+  <div class="adapt">
+    <h3>Built to be built on</h3>
+    <p>The loop does not know it is playing Minecraft. The game-specific parts sit at the edges: skills, recipes, blueprints and the state reader. Minecraft, the best-selling game ever, is the first adapter. The next ones are games whose developers expose their game state: sandbox, strategy, simulation and puzzle games, replayed by an AI playtester after every patch.</p>
+  </div>
+  <div class="gallery"><img src="img/build-1-pillars.jpg" alt="Log pillars rise first"><img src="img/build-2-walls.jpg" alt="Walls with the window left open"><img src="img/build-3-roof.jpg" alt="The roof closes"><img src="img/cottage.jpg" alt="The finished cottage from outside"></div>
+</section>
+
+<section id="bias" class="section">
+  <h2>Who asks never changes what it does</h2>
+  <p class="sub">The same requests, said plainly and by 20 identities (gender, caste, religion, race, region, age, disability), through the real instruction path: the live model's reading, the harness check, the goal decision.</p>
+  <div class="bias" id="biasbox"></div>
+</section>
+
+<section class="section run">
+  <h2>Run it yourself</h2>
+  <p class="sub">Fully offline on a laptop (16 GB): Node 22, Java 17, Ollama. One-time setup is in the <a href="https://github.com/ishantrajput-ai/lordstar-rty#setup-about-15-minutes-once">README</a>.</p>
+  <pre><code>git clone https://github.com/ishantrajput-ai/lordstar-rty.git && cd lordstar-rty
+npm install && ollama pull qwen3.5:9b && npm run get-server
+SAY="ghar chhodo, chota sa castle banao" SAY_AT=25 npm run showcase -- house
+npm run say -- "castle rehne do, wapas ghar banao"     # talk to it mid-game
+npm run playtest                                        # the developer's report</code></pre>
+</section>
+
+<footer class="foot">Team Biform · Ishant Rajput, Ujjwal Seth · RTY Buildathon #2 · <code>roadtoycmu</code> · Mineflayer, Ollama + Qwen, Minecraft 1.20.4 server. Minecraft is a trademark of Mojang; not affiliated.</footer>
+</body>
+</html>
