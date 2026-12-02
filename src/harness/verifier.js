@@ -127,6 +127,15 @@ export function repair(action, { inv = {}, plan = [] } = {}) {
       a.count = allLogs * 4;
     }
   }
+  if (action.name === 'collect' && generic(a.block) === 'log' && !hasAnyTool(inv, ['wooden_axe', 'stone_axe', 'iron_axe'])) {
+    // The plan makes the axe from what is already in the bag (only crafting/placing before it), and only then chops:
+    // chopping everything by hand first is the slow way round. Make the axe now (its sub-steps are completed after).
+    const ax = plan.findIndex((st) => st.name === 'craft' && generic(st.args.item) === 'wooden_axe');
+    const chop = plan.findIndex((st) => st.name === 'collect' && generic(st.args.block) === 'log');
+    if (ax >= 0 && (chop < 0 || ax < chop) && plan.slice(0, ax).every((st) => st.name === 'craft' || st.name === 'place')) {
+      return { action: { name: 'craft', args: { item: 'wooden_axe', count: 1 } }, note: `collect(log, ${Number(a.count) || 1}) by hand -> make the wooden axe first (the plan has the wood for it; it chops twice as fast)` };
+    }
+  }
   if (action.name === 'collect' && RAW[generic(a.block)]) {
     const step = plan.find((st) => st.name === 'collect' && generic(st.args.block) === generic(a.block));
     const asked = Number(a.count) || 1;

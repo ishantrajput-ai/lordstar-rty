@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { planFor, describeStep, simulate } from '../harness/knowledge.js';
 import { completeIntent, precheck, postcheck, repair } from '../harness/verifier.js';
 import { MilestoneTracker } from '../classifier.js';
-import { EMPTY_HOUSE, HOUSE_NEED, TASKS, taskFor } from '../tasks.js';
+import { EMPTY_HOUSE, HOUSE_NEED, TASKS, taskFor, emptyStatus } from '../tasks.js';
+import { castle } from './blueprint.js';
 import { actionsFor, toAction } from '../agents/shared.js';
 
 const steps = (plan) => plan.map(describeStep);
@@ -189,4 +190,17 @@ test('the table is carried to the stone, not placed before walking away to mine'
   // at the start (logs first, crafting at the trees) placing the table is never blocked by this rule
   const start = { oak_planks: 8, crafting_table: 1 };
   assert.equal(precheck({ name: 'place', args: { block: 'crafting_table' } }, { inv: start, plan: planFor('stone_pickaxe', start) }).ok, true);
+});
+
+test('after a switch to the castle, "chop 26 logs by hand" becomes "make the axe first" (seen live on 2 Dec)', () => {
+  const inv = { oak_log: 1, oak_planks: 6, oak_door: 3 };
+  const plan = planFor('house', inv, { tableNearby: true, house: emptyStatus(castle()) });
+  assert.deepEqual(steps(plan).slice(0, 3), ['craft(stick, 4)', 'craft(wooden_axe, 1)', 'collect(log, 26)']);
+  const fix = repair({ name: 'collect', args: { block: 'oak_log', count: 26 } }, { inv, plan });
+  assert.deepEqual(fix.action, { name: 'craft', args: { item: 'wooden_axe', count: 1 } });
+  // the axe still needs its sticks: intent completion follows the plan's own order
+  const chain = completeIntent(fix.action, { inv, tableNearby: true, plan });
+  assert.deepEqual(chain.map(describeStep), ['craft(stick, 4)', 'craft(wooden_axe, 1)']);
+  // with an axe in the bag, nothing to repair
+  assert.equal(repair({ name: 'collect', args: { block: 'log', count: 26 } }, { inv: { ...inv, wooden_axe: 1 }, plan: planFor('house', { ...inv, wooden_axe: 1 }, { tableNearby: true, house: emptyStatus(castle()) }) }), null);
 });
