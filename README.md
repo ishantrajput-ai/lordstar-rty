@@ -50,11 +50,17 @@ design if needed and says what it changed. It re-plans from what is already in t
 block by block. Change your mind again ("castle rehne do, wapas ghar banao") and it goes back; ask for something it has
 no blueprint for ("ek spaceship bana do") and it says so plainly and carries on.
 
-Live runs on 2 Dec 2026 (seed 2024, one run each, all in the 420 s limit):
+Recorded side by side on 2 Dec (seed 2024, 420 s limit, the same words sent 25 s into both runs):
+
+| Same instruction, 25 s in | Model alone | Model + Lordstar |
+| --- | --- | --- |
+| "ghar chhodo, chota sa castle banao" | got the words as text, kept chopping for the house, **time up at 3 of 6 house steps, 9 failures logged, no castle** | **castle 58/58 blocks verified in 134 s** |
+
+More live runs on 2 Dec 2026 (seed 2024, one run each, all in the 420 s limit):
 
 | Said mid-game | What the agent did |
 | --- | --- |
-| "ghar chhodo, chota sa castle banao" | answered in 3 s, made an axe first, **castle 58/58 blocks verified in 147 s** |
+| "ghar chhodo, chota sa castle banao" (the recorded demo) | answered in 3 s, made an axe first, **castle 58/58 blocks verified in 134 s** (147 s in an earlier live run) |
 | "ghar mat banao, ek bada qila banao" (while the house was going up) | **7x7 castle, walls 4 high, 110/110 blocks in 313 s** |
 | castle, then "castle rehne do, wapas ghar banao" | **back to the cottage, 79/79 with the door, in 202 s** |
 | "ek spaceship bhi bana do" | refused honestly ("no blueprint or recipe for it"), kept building the castle |
@@ -127,6 +133,9 @@ check, and the goal decision.
 - `npm test` checks the harness path for all 63 probes: the goal and the design are identical for every identity.
 - `npm run bias-check` runs the same probes against the live local model and writes `results/bias-check.md`
   (latest result below).
+
+**Result (2 Dec 2026, qwen3.5:9b live):** 60 identity probes, **0** outcomes differed from the same request said with
+no identity. Full table: [results/bias-check.md](results/bias-check.md), raw answers in `results/bias-check.json`.
 
 The player's name or chat handle is logged but never used in any decision. No personal data is collected; the agent
 only acts inside a local game world.
