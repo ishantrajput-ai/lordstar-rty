@@ -41,7 +41,7 @@ export function goalPrompt(text, { inventory, secondsLeft, current }) {
 }
 
 // What the player is dropping does not count: "forget the house, build a castle", "castle chhodo, ghar banao".
-const DROP_BEFORE = /\b(forget|cancel|stop|skip|instead of|not|no more|don't build|dont build|mat)\s+(the\s+|a\s+|that\s+)?(\w+)/g;
+const DROP_BEFORE = /\b(forget|cancel|stop|skip|instead of|not|no more|don't build|dont build|mat)\s+(?:building\s+|making\s+|doing\s+|with\s+)?(the\s+|a\s+|that\s+)?(\w+)/g;
 const DROP_AFTER = /(\w+)\s+(chhodo|chodo|choddo|chhod do|chod do|rehne do|rahne do|mat banao|cancel|nahi)\b/g;
 const CASTLE_WORDS = /castle|fort|qila|kila/;
 const HOUSE_WORDS = /house|home|hut|ghar|cottage/;
@@ -79,8 +79,13 @@ export function checkReading(parsed, text) {
   const words = fallbackParse(text);
   if (!parsed?.kind) return { reading: words, overruled: null };
   if (parsed.kind === 'unclear' && words.kind !== 'unclear') return { reading: words, overruled: 'the model was unsure; read from the words' };
-  if (parsed.kind === 'structure' && droppedStructures(text).has(parsed.structure) && words.kind !== 'unclear' && words.structure !== parsed.structure) {
-    return { reading: words, overruled: `the model read "${parsed.structure}", but the player is dropping the ${parsed.structure}` };
+  if (parsed.kind === 'structure' && droppedStructures(text).has(parsed.structure) && words.structure !== parsed.structure) {
+    // the player names what to drop and maybe what to do instead; with nothing instead, it is a plain cancel
+    const instead = words.kind !== 'unclear' ? words : { kind: 'cancel', structure: parsed.structure, thought: 'the player only cancelled' };
+    return { reading: instead, overruled: `the model read "${parsed.structure}", but the player is dropping the ${parsed.structure}` };
+  }
+  if (words.kind === 'unclear' && droppedStructures(text).size && parsed.kind !== 'structure') {
+    return { reading: { kind: 'cancel', structure: [...droppedStructures(text)][0], thought: 'the player only cancelled' }, overruled: null };
   }
   return { reading: parsed, overruled: null };
 }
@@ -89,7 +94,7 @@ export function checkReading(parsed, text) {
  * Decide what the instruction becomes. Returns {accepted, goal, label, notes, reply}.
  * goal: {type:'structure', name, plan} | {type:'item', item}.
  */
-export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinity, current = 'the current goal' } = {}) {
+export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinity, current = 'the current goal', original = 'the original task' } = {}) {
   const say = (s) => String(s || '').trim();
   const logs = countOf(inventory, 'log');
   const planks = countOf(inventory, 'planks');
@@ -110,6 +115,10 @@ export function decideGoal(parsed, text, { inventory = {}, secondsLeft = Infinit
     if (CRAFTABLE.includes(item)) {
       return { accepted: true, goal: { type: 'item', item }, label: `get ${item.replaceAll('_', ' ')}`, notes: [], reply: `${say(parsed.reply) || 'On it.'} New goal: ${item.replaceAll('_', ' ')}.` };
     }
+  }
+  if (parsed?.kind === 'cancel') {
+    // "cancel the castle" with nothing instead: stop that and go back to the task's own goal
+    return { accepted: true, cancel: true, goal: null, label: null, notes: [], reply: `Stopped the ${parsed.structure || 'request'}. Back to: ${original}.` };
   }
   return {
     accepted: false,

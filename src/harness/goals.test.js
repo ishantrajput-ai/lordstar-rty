@@ -97,3 +97,13 @@ test('going back to the house means the task\'s own house, so its milestones cou
   const d = decideGoal({ kind: 'structure', structure: 'house' }, 'castle rehne do, wapas ghar banao', {});
   assert.equal(d.goal.plan, HOUSE_PLAN);
 });
+
+test('a cancel with nothing instead goes back to the task; "stop building the castle" is a cancel too', () => {
+  assert.equal(fallbackParse('stop building the castle, build the house').structure, 'house');
+  const only = checkReading({ kind: 'structure', structure: 'castle' }, 'cancel the castle');
+  assert.equal(only.reading.kind, 'cancel');
+  const d = decideGoal(only.reading, 'cancel the castle', { original: 'the 5x5 cottage' });
+  assert.equal(d.cancel, true);
+  assert.match(d.reply, /Back to: the 5x5 cottage/);
+  assert.equal(checkReading({ kind: 'unclear' }, 'castle rehne do').reading.kind, 'cancel');
+});
