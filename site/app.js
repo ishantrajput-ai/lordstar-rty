@@ -178,7 +178,8 @@ let currentReport = null;
 function showReport(events, name) {
   const r = playtestReport(events);
   currentReport = { ...r, name };
-  $('report').srcdoc = r.html;
+  // the report keeps its own layout; on the site it wears the site's cream theme
+  $('report').srcdoc = r.html.replace('</style>', `body{background:#fbf8f2;color:#1f1b16}.card,li{background:#fff;border-color:#e8e0d2}.card span,.sub,time{color:#7a7166}li p{color:#4a443c}main{padding-top:28px}</style>`);
   $('report-title').textContent = `${r.summary.verdict} · ${name}`;
   $('download').disabled = false;
 }

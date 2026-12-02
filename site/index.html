@@ -12,15 +12,15 @@
 <body>
 <nav class="nav">
   <a class="brand" href="#top"><span class="mark"></span>LORDSTAR</a>
-  <div class="links"><a href="#replay">Replay</a><a href="#lab">Playtest Lab</a><a href="#harness">Harness</a><a href="#bias">Bias check</a><a class="gh" href="https://github.com/ishantrajput-ai/lordstar-rty">GitHub</a></div>
+  <div class="links"><a href="#lab">Try it</a><a href="#replay">Watch</a><a href="#harness">How it works</a><a class="gh" href="https://github.com/ishantrajput-ai/lordstar-rty">GitHub</a></div>
 </nav>
 
 <header class="hero" id="top">
   <div class="hero-copy">
     <p class="kicker">RTY Buildathon #2 · Track 01 · roadtoycmu</p>
-    <h1>Your game, played by AI.<br><span class="grad">Every patch. Every path.</span></h1>
-    <p class="lede">Lordstar is the harness that turns a free 9B model on a laptop into a reliable game agent. It plays the game, takes new orders mid-game in plain words, and hands the developer a playtest report built only from what really happened in the world.</p>
-    <div class="cta"><a class="btn primary" href="#lab">Generate a playtest report</a><a class="btn" href="#replay">Watch the castle order</a></div>
+    <h1>The AI that playtests<br><span class="grad">your game.</span></h1>
+    <p class="lede">Lordstar turns a free AI model into a game tester that plays your game, takes new orders mid-game, and tells you exactly what broke.</p>
+    <div class="cta"><a class="btn primary" href="#lab">Try it: get a playtest report</a><a class="btn" href="#replay">Watch it build a castle on request</a></div>
     <div class="stats">
       <div><b>134 s</b><span>castle on request, 58/58 blocks verified</span></div>
       <div><b>0 / 3 → 3 / 3</b><span>model alone vs with Lordstar (stone pickaxe)</span></div>
@@ -51,16 +51,6 @@
   </div>
 </section>
 
-<section id="replay" class="section">
-  <h2>Same model. Same world. Same words at 25 s: <em>"ghar chhodo, chota sa castle banao"</em></h2>
-  <p class="sub">A real recorded pair from 2 Dec, replayed from its event logs. Drag the timeline or press play.</p>
-  <div class="duel">
-    <article class="side" id="side-left"></article>
-    <article class="side" id="side-right"></article>
-  </div>
-  <div class="transport"><button class="btn primary" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline"><span class="clock" id="clock">00:00</span><div class="seg" id="speed"><button data-s="4">4×</button><button data-s="8" aria-pressed="true">8×</button><button data-s="16">16×</button></div></div>
-</section>
-
 <section id="lab" class="section lab">
   <div class="lab-head">
     <div>
@@ -75,6 +65,18 @@
   </div>
   <div class="report-wrap"><div class="report-bar"><span id="report-title">Choose a run above</span><button class="btn" id="download" disabled>Download report</button></div><iframe id="report" title="Playtest report" sandbox=""></iframe></div>
 </section>
+
+<section id="replay" class="section">
+  <h2>Same model. Same world. Same words at 25 s: <em>"ghar chhodo, chota sa castle banao"</em></h2>
+  <p class="sub">A real recorded pair from 2 Dec, replayed from its event logs. Drag the timeline or press play.</p>
+  <div class="duel">
+    <article class="side" id="side-left"></article>
+    <article class="side" id="side-right"></article>
+  </div>
+  <div class="transport"><button class="btn primary" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline"><span class="clock" id="clock">00:00</span><div class="seg" id="speed"><button data-s="4">4×</button><button data-s="8" aria-pressed="true">8×</button><button data-s="16">16×</button></div></div>
+</section>
+
+
 
 <section id="harness" class="section">
   <h2>Agent = Model + Harness</h2>
