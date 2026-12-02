@@ -2,7 +2,7 @@
 
 <p align="center"><b>Live link:</b> coming soon · <b>Demo video:</b> coming soon</p>
 
-> The core Lordstar code was carried over from our earlier repo ([ishantrajput-ai/lordstar](https://github.com/ishantrajput-ai/lordstar)) into this fresh repo, with the organizers' approval. See `START.md` for the start time.
+> The core Lordstar code was carried over from our earlier repo (since deleted) into this fresh repo, with the organizers' approval. See `START.md` for the start time.
 
 <h1 align="center">LORDSTAR</h1>
 
@@ -164,8 +164,8 @@ Hardware: 16 GB RAM recommended (the model uses about 8 GB, Minecraft about 1 GB
 ### 2. Code and model
 
 ```bash
-git clone https://github.com/ishantrajput-ai/lordstar.git
-cd lordstar
+git clone https://github.com/ishantrajput-ai/lordstar-rty.git
+cd lordstar-rty
 npm install
 ollama pull qwen3.5:9b
 ```

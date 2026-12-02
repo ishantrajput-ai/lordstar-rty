@@ -3,7 +3,7 @@
 Setup once (in a terminal, NOT inside this repo folder):
 
 ```bash
-git clone https://github.com/ishantrajput-ai/lordstar.git ~/Lordstar-codex
+git clone https://github.com/ishantrajput-ai/lordstar-rty.git ~/Lordstar-codex
 cd ~/Lordstar-codex && git checkout -b codex/dashboard
 ```
 Then open `~/Lordstar-codex` in Codex and paste everything below the line.
