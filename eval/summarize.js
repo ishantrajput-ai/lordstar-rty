@@ -248,7 +248,10 @@ export async function writeSummary(allRuns, outputDir = 'results', { batch } = {
   const report = {
     ...(batch === undefined ? {} : { batch }),
     task: primary.task,
-    synthetic: present.length > 0 && present.every(group => group.synthetic),
+    // the legacy fields describe the primary task's comparison, so their provenance is that task's; any synthetic
+    // run anywhere in the report is flagged separately (a fixture must never be published as real)
+    synthetic: Boolean(primary.synthetic),
+    synthetic_any_task: present.some(group => group.synthetic),
     synthetic_excluded: sum(groups.map(group => group.synthetic_excluded)),
     aborted_excluded: excluded.aborted,
     duplicates_excluded: excluded.duplicates,
@@ -258,7 +261,7 @@ export async function writeSummary(allRuns, outputDir = 'results', { batch } = {
     by_variant: primary.by_variant,
     by_task,
   };
-  if (report.synthetic) report.label = 'SYNTHETIC DATA';
+  if (report.synthetic || report.synthetic_any_task) report.label = 'SYNTHETIC DATA';
   await mkdir(outputDir, { recursive: true });
   await writeAtomic(path.join(outputDir, 'summary.md'), markdown(report));
   await writeAtomic(path.join(outputDir, 'summary.json'), JSON.stringify(report, null, 2) + '\n');

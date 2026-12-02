@@ -181,3 +181,9 @@ test('watchdog kills a real stuck child and reports its closed signal', async ()
     { code: 'WATCHDOG', message: /SIGKILL/ });
   await assert.rejects(runChild(['lordstar-test-missing-command'], process.cwd(), 75), { code: 'ENOENT' });
 });
+
+test('a misspelled variant fails at parse time, before any world is reset', async () => {
+  const { parseOptions } = await import('./run-matrix.js');
+  assert.throws(() => parseOptions(['--variant', 'plan-onyl']), /plan-onyl/);
+  assert.equal(parseOptions(['--variant', 'plan-only']).variant, 'plan-only');
+});

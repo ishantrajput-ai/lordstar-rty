@@ -40,6 +40,8 @@ export function parseOptions(args) {
     }
     if (key === 'out-dir' || key === 'variant' || key === 'results-dir') {
       if (!raw?.trim() || raw.startsWith('--')) throw new Error(`Invalid value for ${flag}.\n${usage}`);
+      // a typo must fail here, before any lease or world reset, not after the baseline runs have used up the time
+      if (key === 'variant' && !['full', 'no-planner', 'plan-only'].includes(raw)) throw new Error(`Invalid value for ${flag}: ${raw} (full|no-planner|plan-only).\n${usage}`);
       options[key] = raw;
       continue;
     }

@@ -34,15 +34,17 @@ run() {
   echo "[$(date +%H:%M:%S)] END $name (exit $rc)" | tee -a "$LOG"
   [ "$rc" = 0 ] || FAILED=1
 }
-run final-full        --naive 3 --harness 3 --seed "$SEED" --time-limit-s 300 --interleave
-run final-plan-only   --naive 0 --harness 3 --seed "$SEED" --time-limit-s 300 --variant plan-only
-run final-no-planner  --naive 0 --harness 3 --seed "$SEED" --time-limit-s 300 --variant no-planner
+# a fresh set of folders for every invocation: a repeat never pulls an earlier session's runs into today's sample
+S="$(date +%Y%m%dT%H%M%S)"
+run "final-full-$S"        --naive 3 --harness 3 --seed "$SEED" --time-limit-s 300 --interleave
+run "final-plan-only-$S"   --naive 0 --harness 3 --seed "$SEED" --time-limit-s 300 --variant plan-only
+run "final-no-planner-$S"  --naive 0 --harness 3 --seed "$SEED" --time-limit-s 300 --variant no-planner
 bash server/stop.sh >> "$LOG" 2>&1 || true
 if [ "$FAILED" != 0 ]; then
   echo "[$(date +%H:%M:%S)] FAILED: at least one batch did not validate; results/ was NOT updated (see $LOG)" | tee -a "$LOG"
   exit 1
 fi
-node eval/summarize.js runs/final-full runs/final-plan-only runs/final-no-planner --out results >> "$LOG" 2>&1 \
+node eval/summarize.js "runs/final-full-$S" "runs/final-plan-only-$S" "runs/final-no-planner-$S" --out results >> "$LOG" 2>&1 \
   && node eval/report.js results/summary.json >> "$LOG" 2>&1 \
   || { echo "[$(date +%H:%M:%S)] FAILED to publish the combined results" | tee -a "$LOG"; exit 1; }
 echo "[$(date +%H:%M:%S)] ALL DONE: results/ holds the combined comparison of the three batches" | tee -a "$LOG"
