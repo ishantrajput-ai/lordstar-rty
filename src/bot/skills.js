@@ -1,6 +1,6 @@
 // High-level skills the agent can call. Each returns {ok, error?} — deliberately terse, like most
 // agent frameworks: the skill reports whether the call finished, NOT what changed.
-import { haltPath, timeUp } from './path.js';
+import { haltPath, timeUp, unstick } from './path.js';
 import pf from 'mineflayer-pathfinder';
 import { Vec3 } from 'vec3';
 import { build as buildPlan, builtProgress, pickReachableSite } from '../build/builder.js';
@@ -471,24 +471,6 @@ const DIRS = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/**
- * Last-resort movement that does NOT use the pathfinder: when the pathfinder says "unreachable" for everything
- * (boxed in by trees/leaves), a recovery that depends on it cannot work. Turn randomly, clear leaves in front,
- * and push forward while jumping.
- */
-async function unstick(bot) {
-  haltPath(bot);
-  for (let i = 0; i < 3; i++) {
-    await bot.look(Math.random() * Math.PI * 2, 0, true);
-    const ahead = bot.blockAtCursor(4);
-    if (ahead && /leaves/.test(ahead.name)) await bot.dig(ahead).catch(() => {});
-    bot.setControlState('forward', true);
-    bot.setControlState('sprint', true);
-    bot.setControlState('jump', true);
-    await sleep(1400);
-    for (const c of ['forward', 'sprint', 'jump']) bot.setControlState(c, false);
-  }
-}
 
 async function explore(bot, { direction }) {
   const d = DIRS[String(direction || '').toLowerCase()] || DIRS.north;
@@ -496,13 +478,15 @@ async function explore(bot, { direction }) {
   for (const [dist, jitter] of [[20, 0], [12, 6], [28, -8]]) {
     if (timeUp(bot)) return { ok: false, error: 'deadline' };
     const p = bot.entity.position;
+    const from = p.clone();
     const x = p.x + d[0] * dist + (d[0] === 0 ? jitter : 0);
     const z = p.z + d[1] * dist + (d[1] === 0 ? jitter : 0);
     try {
-      await gotoGoal(bot, new goals.GoalNearXZ(x, z, 4), 20000);
+      await gotoGoal(bot, new goals.GoalNearXZ(x, z, 4), 15000);
       return { ok: true };
     } catch {
-      /* try the next target */
+      // the body did not move: it is boxed in (up in the leaves), and the next target would time out the same way
+      if (!timeUp(bot) && bot.entity.position.distanceTo(from) < 2) await unstick(bot, 2);
     }
   }
   if (timeUp(bot)) return { ok: false, error: 'deadline' };

@@ -2,7 +2,7 @@
 // The bot walks to the middle of the footprint and places every block from there (a 5x5 house is fully in reach),
 // each one against a block that already exists. After every placement the world is read back: a block only
 // counts if it is really there. The door is hung last, from outside, and the bot steps back to look at the house.
-import { haltPath, timeUp } from '../bot/path.js';
+import { haltPath, timeUp, unstick } from '../bot/path.js';
 import pf from 'mineflayer-pathfinder';
 import { Vec3 } from 'vec3';
 import { assignMaterials, placeAt, progress, supportFaces } from './blueprint.js';
@@ -314,9 +314,12 @@ export async function build(bot, plan, origin, { deadline = Infinity, onProgress
   if (p0.frameLeft + p0.plankLeft > 0 || p0.windowsBlocked > 0) {
     // Every block must be in reach from where the bot stands, so it has to get (almost) to the middle: any room cell
     // next to the centre will do (the centre itself may be a bump or a dip until the ground is levelled).
-    for (const ms of [15000, 8000]) {
+    for (const ms of [12000, 10000]) {
       if (bot.entity.position.distanceTo(centre) <= 1.5) break;
-      await walkTo(bot, new goals.GoalNear(inside.x, inside.y, inside.z, 1), ms);
+      const from = bot.entity.position.clone();
+      if (await walkTo(bot, new goals.GoalNear(inside.x, inside.y, inside.z, 1), ms)) continue;
+      // the pathfinder had a path but the body barely moved: boxed in (seen live: up in the leaves after chopping)
+      if (!timeUp(bot) && bot.entity.position.distanceTo(from) < 2) await unstick(bot, 2);
     }
     if (bot.entity.position.distanceTo(centre) > 1.5) return { ok: false, error: timeUp(bot) ? 'deadline' : 'unreachable', ...count(bot, plan, origin) };
 
