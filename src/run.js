@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import { haltPath } from './bot/path.js';
 import path from 'node:path';
+import { playtestReport } from './report/playtest.js';
 
 const cfg = loadConfig();
 const log = new EventLog({ runsDir: cfg.runsDir, runId: cfg.runId });
@@ -127,6 +128,16 @@ try {
   const elapsed = log.now();
   log.emit('run_end', { reason, milestones_reached: tracker.reached.size, steps, elapsed_ms: elapsed });
   console.log(JSON.stringify({ run_id: cfg.runId, reason, milestones_reached: tracker.reached.size, elapsed_ms: elapsed }));
+  // the playtest report for the developer, from this run's log only (never stops the run if it fails)
+  try {
+    const events = fs.readFileSync(path.join(log.dir, 'events.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    const report = playtestReport(events);
+    fs.writeFileSync(path.join(log.dir, 'playtest.md'), report.markdown);
+    fs.writeFileSync(path.join(log.dir, 'playtest.html'), report.html);
+    console.error(`[playtest] ${report.summary.verdict}: ${report.summary.findings.filter((f) => f.severity !== 'info').length} issues · ${path.join(log.dir, 'playtest.html')}`);
+  } catch (e) {
+    console.error('[playtest] report not written:', e.message);
+  }
   // Outro for the camera, AFTER run_end so it is never counted as playing time: step back and look at the house.
   if (reason === 'completed' && bot?.lordstarHouse) {
     await new Promise((r) => setTimeout(r, 600)); // a skill still running notices lordstarStop and lets go first

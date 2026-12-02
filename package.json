@@ -17,7 +17,9 @@
     "agent": "node src/run.js",
     "test": "node --test",
     "showcase": "bash scripts/showcase.sh",
-    "say": "node scripts/say.js"
+    "say": "node scripts/say.js",
+    "playtest": "node scripts/playtest.js",
+    "bias-check": "node eval/bias-check.js"
   },
   "dependencies": {
     "canvas": "^3.2.3",

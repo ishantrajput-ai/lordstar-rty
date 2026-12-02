@@ -7,6 +7,7 @@ import { discoverEventFiles, isEvent, MILESTONES, CORE_MILESTONES, FAILURE_MODES
 
 import { buildStoryReport } from '../eval/report.js';
 import { viewerUrl } from './public/model.js';
+import { playtestReport } from '../src/report/playtest.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const assets = new Map([
@@ -223,6 +224,18 @@ export function createDashboard({ runsDir, pollMs = 500, summaryFile = path.join
         }
       } catch {
         if (!res.headersSent) res.writeHead(404).end('Not recorded');
+      }
+      return;
+    }
+    const pt = /^\/playtest\/([\w.-]+)$/.exec(pathname);
+    if (pt) {
+      // the developer's playtest report for one run, built from its event log on every request
+      const dir = (await runDirs().catch(() => new Map())).get(pt[1]);
+      try {
+        const events = (await readFile(path.join(dir, 'events.jsonl'), 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }).end(playtestReport(events).html);
+      } catch {
+        res.writeHead(404).end('Unknown run');
       }
       return;
     }
