@@ -1,6 +1,8 @@
 <p align="center"><code>roadtoycmu</code> · <b>RTY Buildathon #2</b> · Team <b>Biform</b> (Ishant Rajput, Ujjwal Seth) · Track <b>01 A popular game</b></p>
 
-<p align="center"><b>Demo video:</b> link added at submission · <b>Try it:</b> one command on your machine, <a href="#run-it-in-one-command">below</a> (a 9B model + a Minecraft server cannot be hosted for free; everything runs offline on a laptop)</p>
+<p align="center"><b>Live link: <a href="https://lordstar-rty-site.vercel.app/">lordstar-rty-site.vercel.app</a></b> · <b>Demo video:</b> link added at submission</p>
+
+<p align="center"><sub>On the live site: choose the game and the test, watch a real recorded session play out, and get the playtest report in one click (or drop your own run's <code>events.jsonl</code>). The agent itself runs offline on a laptop; to play live, use the <a href="#run-it-in-one-command">one command below</a>.</sub></p>
 
 <h1 align="center">LORDSTAR</h1>
 
