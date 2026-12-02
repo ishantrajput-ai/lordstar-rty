@@ -17,6 +17,14 @@ export const FAILURE_LABEL = {
   no_progress: 'Busy, no progress',
 };
 const STAMP_MS = 2600;
+const INSTRUCTION_MS = 12000; // what the player said and the agent's answer stay up long enough to read
+
+/** "a small castle 5x5: ..." -> "Castle built"; "the 5x5 cottage" -> "House built"; an item -> "Goal done". */
+export function doneLabel(goal = '') {
+  if (/castle/i.test(goal)) return 'Castle built';
+  if (/cottage|house/i.test(goal)) return 'House built';
+  return 'Goal done';
+}
 
 export function sideLabel(start) {
   if (!start) return '';
@@ -44,6 +52,8 @@ export function frameAt(events, t) {
     label: sideLabel(start),
     mode: start?.mode,
     reached: [],
+    instruction: null,
+    unmet: null,
     decision: null,
     thinking: false,
     stamp: null,
@@ -78,17 +88,31 @@ export function frameAt(events, t) {
     } else if (e.type === 'verification' && e.phase === 'pre') {
       out.caught++;
       out.stamp = { kind: 'blocked', title: 'Harness blocked it', detail: e.detail, t: e.t };
+    } else if (e.type === 'instruction') {
+      // the player changed the goal mid-run: the new goal replaces the task's (the header and the finish say so)
+      if (e.accepted) {
+        out.instruction = e;
+        if (e.goal) out.goal = e.goal;
+        out.unmet = null;
+      } else {
+        out.unmet = e.text; // what the player asked for and this agent did not take on (shown at the finish)
+      }
+      out.stamp = { kind: e.accepted ? 'instruction' : 'refused', title: `Player: “${e.text}”`, detail: e.reply, t: e.t, long: true };
     } else if (e.type === 'stuck') {
       out.caught++;
       out.stamp = { kind: 'stuck', title: 'Stuck detected', detail: `${e.signal.replaceAll('_', ' ')} → ${e.recovery.replaceAll('_', ' ')}`, t: e.t };
     }
   }
   // the result: won only by finishing all six in time; every other ending is named for what it was
-  out.won = Boolean(out.ended && out.ended.reason === 'completed' && core.every((m) => out.reached.includes(m)));
+  // (after an accepted instruction, "completed" means the player's new goal is done: verified in the world by the agent)
+  out.won = Boolean(out.ended && out.ended.reason === 'completed' && (out.instruction || core.every((m) => out.reached.includes(m))));
+  out.wonLabel = !out.won ? null : out.instruction ? doneLabel(out.instruction.goal) : core.includes('house_roof') ? 'House built' : 'Stone pickaxe';
   out.outcome = !out.ended ? null : out.won ? 'won' : { timeout: 'Time up', died: 'Died', aborted: 'Stopped (setup problem)' }[out.ended.reason] || 'Ended';
   // thinking = a new step has started but its decision has not arrived yet
   out.thinking = !out.ended && lastStateStep > 0 && (!out.decision || out.decision.step < lastStateStep);
-  if (out.stamp && t - out.stamp.t > STAMP_MS) out.stamp = null;
+  // the task's ladder no longer describes the goal once the player switched to another structure or item
+  out.ladderStale = Boolean(out.instruction && !/cottage|house/i.test(out.instruction.goal || ''));
+  if (out.stamp && t - out.stamp.t > (out.stamp.long ? INSTRUCTION_MS : STAMP_MS)) out.stamp = null;
   return out;
 }
 

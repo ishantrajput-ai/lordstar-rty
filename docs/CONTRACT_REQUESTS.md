@@ -22,3 +22,5 @@
   `eval/validate-events.js`; until then a run with an instruction fails validation (the replay page still plays it).
 - A run with an accepted `instruction` ends `completed` when the instruction's goal is done (e.g. a castle verified block
   by block), not when the task's core six are reached: skip the core-six completeness check for such runs.
+- **Done 2 Dec (by Claude, with the team's OK):** both points are in `eval/validate-events.js`, and the replay page shows
+  the player's words, the agent's answer and the new goal (`dashboard/public/watch*.js`).

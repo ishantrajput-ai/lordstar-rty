@@ -66,6 +66,12 @@ const fields = {
   stuck: { step: count, signal: string, recovery: string },
   memory_write: { step: count, kind: oneOf(['lesson', 'skill', 'fact']), text: string },
   milestone: { step: count, name: oneOf(MILESTONES) },
+  // the player told the agent something mid-run (docs/EVENTS.md `instruction`)
+  instruction: {
+    step: count, text: string, from: value => string(value) && /^(console|chat:.+)$/.test(value), accepted: boolean,
+    goal: optional(string), reply: string, notes: optional(value => Array.isArray(value) && value.every(string)),
+    plan: optional(string), model: optional(value => value === null || object(value)), latency_ms: count,
+  },
   run_end: {
     reason: oneOf(['completed', 'timeout', 'died', 'aborted']),
     milestones_reached: value => count(value) && value <= MILESTONES.length,
@@ -85,6 +91,7 @@ export function validateEvents(lines) {
   const errors = [];
   const milestones = new Set();
   let start;
+  let newGoal = false; // an accepted instruction replaced the task goal
   let starts = 0;
   let ends = 0;
   let previousTime = 0;
@@ -130,7 +137,8 @@ export function validateEvents(lines) {
       if (fields.run_end.milestones_reached(event.milestones_reached) && event.milestones_reached !== milestones.size) {
         report(`run_end.milestones_reached must equal the number of distinct milestone events (expected ${milestones.size}, got ${event.milestones_reached})`);
       }
-      if (event.reason === 'completed') {
+      // a run whose goal the player changed ends "completed" when THAT goal is done, not the task's core six
+      if (event.reason === 'completed' && !newGoal) {
         const missing = coreFor(start?.task).filter(name => !milestones.has(name));
         if (missing.length) report(`completed run is missing core milestone events: ${missing.join(', ')}`);
       }
@@ -146,6 +154,7 @@ export function validateEvents(lines) {
     if (event.type === 'verification' && event.phase === 'pre' && event.verdict !== 'no_effect') {
       report('pre verification requires verdict=no_effect');
     }
+    if (event.type === 'instruction' && event.accepted === true) newGoal = true;
     if (event.type === 'milestone' && MILESTONES.includes(event.name)) {
       if (milestones.has(event.name)) report(`duplicate milestone ${event.name}`);
       milestones.add(event.name);

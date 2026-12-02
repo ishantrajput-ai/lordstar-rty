@@ -37,9 +37,11 @@ export async function runNaive({ bot, cfg, log, classifier, tracker, deadline })
     while (bot.lordstarInbox?.length) {
       const msg = bot.lordstarInbox.shift();
       recent.push(`PLAYER SAYS: "${msg.text}"`);
-      const reply = 'Passed to the model as text (the model alone has no planner or designer).';
-      log.emit('instruction', { step: step + 1, text: msg.text, from: msg.from, accepted: true, goal: 'passed to the model as text', reply, latency_ms: 0 });
-      msg.resolve({ heard: msg.text, accepted: true, reply });
+      // Honest: the model reads it, but nothing turns it into a new goal (no designer, no blueprint but the task's own
+      // house), so it is not "accepted" as a goal; the replay shows whether the model did anything with it.
+      const reply = 'Passed to the model as text only: the model alone has no planner or designer to turn it into a new goal.';
+      log.emit('instruction', { step: step + 1, text: msg.text, from: msg.from, accepted: false, reply, latency_ms: 0 });
+      msg.resolve({ heard: msg.text, accepted: false, reply });
     }
     bot.lordstarInterrupt = false;
     step++;

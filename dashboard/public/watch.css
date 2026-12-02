@@ -104,6 +104,9 @@ button, select, input { font: inherit; color: inherit; }
 .stamp.blocked b, .stamp.stuck b { color: var(--warn); }
 .stamp.repaired { border-left-color: #6cb6ff; }
 .stamp.repaired b { color: #6cb6ff; }
+.stamp.instruction, .stamp.refused { border-left-color: #c58cff; }
+.stamp.instruction b, .stamp.refused b { color: #c58cff; }
+.stamp.instruction span, .stamp.refused span { white-space: normal; }
 .stamp.milestone { border-left-color: var(--good); }
 .stamp.milestone b { color: var(--good); }
 
@@ -168,3 +171,7 @@ input[type="range"] { width: 100%; accent-color: var(--good); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* the player switched the goal: the task's ladder is history, the new goal's blocks are the score */
+.stale { opacity: .35; }
+.finish .unmet { color: #c58cff; font-size: 13px; }

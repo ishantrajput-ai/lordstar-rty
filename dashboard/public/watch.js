@@ -120,7 +120,7 @@ function syncVideo(side) {
 
 function render(side) {
   const f = frameAt(side.events, state.t);
-  const key = JSON.stringify([f.decision?.step, f.thinking, f.stamp?.t, f.reached.length, f.ended?.reason, f.caught, f.mistakes, f.built?.placed]);
+  const key = JSON.stringify([f.decision?.step, f.thinking, f.stamp?.t, f.reached.length, f.ended?.reason, f.caught, f.mistakes, f.built?.placed, f.goal, f.unmet]);
   if (key === side.key) return;
   side.key = key;
   side.root.dataset.mode = f.mode || '';
@@ -144,13 +144,15 @@ function render(side) {
   side.stamp.replaceChildren();
   if (f.stamp) side.stamp.append(el('b', null, f.stamp.title), ...(f.stamp.detail ? [el('span', null, f.stamp.detail)] : []));
 
+  side.rungs[0]?.parentElement?.classList.toggle('stale', f.ladderStale);
   side.rungs.forEach((li, i) => {
     li.textContent = CORE_LABEL[f.core[i]];
     li.classList.toggle('done', f.reached.includes(f.core[i]));
   });
   document.querySelector('.task b').textContent = f.goal;
   const done = f.reached.length;
-  side.result.textContent = `${done}/6`;
+  // after the player changed the goal, the score is the new structure's verified blocks, not the old six steps
+  side.result.textContent = f.ladderStale ? (f.built ? `${f.built.placed}/${f.built.total}` : '—') : `${done}/6`;
   side.stats.replaceChildren(
     el('span', null, f.built ? `Step ${f.step} · ${f.built.placed}/${f.built.total} blocks` : `Step ${f.step}`),
     // naive: failure events the classifier logged; harness: moves it stopped or fixed (blocked, repaired, stuck)
@@ -162,8 +164,10 @@ function render(side) {
   if (f.ended) {
     side.finish.classList.add(f.won ? 'won' : 'lost');
     side.finish.append(
-      el('b', null, f.won ? (f.core.includes('house_roof') ? 'House built' : 'Stone pickaxe') : f.outcome),
-      el('span', null, f.won ? `in ${clock(f.ended.elapsed_ms)}` : `${done} of 6 steps in time · ${clock(f.ended.elapsed_ms)}`),
+      el('b', null, f.won ? f.wonLabel : f.outcome),
+      el('span', null, f.won ? `in ${clock(f.ended.elapsed_ms)}${f.built ? ` · ${f.built.placed}/${f.built.total} blocks` : ''}` : `${done} of 6 steps in time · ${clock(f.ended.elapsed_ms)}`),
+      // the harness says plainly what it cannot do; the model alone just gets the words and may ignore them
+      ...(f.unmet ? [el('span', 'unmet', f.mode === 'harness' ? `Refused honestly: “${f.unmet}” (no blueprint for it)` : `Player asked: “${f.unmet}”, not done`)] : []),
     );
   }
 }

@@ -191,3 +191,14 @@ test('validates optional repaired and think-ahead decision metadata for harness'
   assert.deepEqual(validate(harness, brokenThinkAhead, finish).errors, ['line 2: invalid decision.think_ahead']);
   assert.match(validate(start, { ...decision, run_id: start.run_id }, end).errors.join(), /require harness mode/);
 });
+
+test('an accepted instruction replaces the goal: the run may complete without the task core six', () => {
+  const s = { ...start, run_id: 'harness-1-20261202T100000', mode: 'harness', task: 'house' };
+  const said = { v: 1, run_id: s.run_id, t: 10, type: 'instruction', step: 3, text: 'chota sa castle banao', from: 'console', accepted: true, goal: 'a small castle 5x5', reply: 'Building a castle.', notes: [], plan: 'build(castle)', model: null, latency_ms: 2900 };
+  const done = { v: 1, run_id: s.run_id, t: 20, type: 'run_end', reason: 'completed', milestones_reached: 0, steps: 3, elapsed_ms: 20 };
+  assert.ok(validate(s, said, done).ok);
+  // without the instruction (or with a refused one) a completed house run still needs its core six
+  assert.equal(validate(s, done).ok, false);
+  assert.equal(validate(s, { ...said, accepted: false }, done).ok, false);
+  assert.equal(validate(s, { ...said, from: 'somewhere' }, done).ok, false);
+});

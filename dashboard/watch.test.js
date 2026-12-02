@@ -119,3 +119,40 @@ test('replay credits only in-budget milestones and names each ending; pairs only
   assert.deepEqual(matchInfo(runs[1], runs[2]).diffs, ['world seed']);
   assert.equal(matchInfo(runs[0], runs[2]).same, true);
 });
+
+test('a mid-run instruction: the player\'s words and the answer stay readable, the new goal replaces the old one', async () => {
+  const { doneLabel } = await import('./public/watch-model.js');
+  const id = 'harness-1-20261202T100000';
+  const ev = [
+    { v: 1, run_id: id, t: 0, type: 'run_start', mode: 'harness', model: 'm', seed: 2024, run_index: 1, time_limit_s: 420, synthetic: false, task: 'house' },
+    { v: 1, run_id: id, t: 30000, type: 'instruction', step: 4, text: 'chota sa castle banao', from: 'console', accepted: true, goal: 'a small castle 5x5: log towers', reply: 'Chota qila bana raha hoon!', latency_ms: 2900 },
+    { v: 1, run_id: id, t: 40000, type: 'instruction', step: 6, text: 'ek spaceship bana do', from: 'console', accepted: false, reply: "I can't do that yet.", latency_ms: 2100 },
+    { v: 1, run_id: id, t: 170000, type: 'action_result', step: 9, action: { name: 'build', args: { item: 'castle' } }, ok: true, duration_ms: 1, inventory_delta: {}, moved_blocks: 0, built: { placed: 58, total: 58 } },
+    { v: 1, run_id: id, t: 181000, type: 'run_end', reason: 'completed', milestones_reached: 3, steps: 9, elapsed_ms: 181000 },
+  ];
+  const said = frameAt(ev, 36000); // six seconds later the words are still on screen
+  assert.equal(said.stamp.kind, 'instruction');
+  assert.match(said.stamp.title, /chota sa castle banao/);
+  assert.equal(said.goal, 'a small castle 5x5: log towers');
+  const refused = frameAt(ev, 41000);
+  assert.equal(refused.stamp.kind, 'refused');
+  assert.equal(refused.goal, 'a small castle 5x5: log towers', 'a refused request does not change the goal');
+  const end = frameAt(ev, 181000);
+  assert.equal(end.won, true, 'completed = the castle is done; the house ladder no longer applies');
+  assert.equal(end.wonLabel, 'Castle built');
+  assert.equal(doneLabel('the 5x5 cottage'), 'House built');
+});
+
+test('the model alone gets the words but no new goal: the finish says what the player asked was not done', () => {
+  const id = 'naive-1-20261202T100000';
+  const ev = [
+    { v: 1, run_id: id, t: 0, type: 'run_start', mode: 'naive', model: 'm', seed: 2024, run_index: 1, time_limit_s: 420, synthetic: false, task: 'house' },
+    { v: 1, run_id: id, t: 25000, type: 'instruction', step: 4, text: 'chota sa castle banao', from: 'console', accepted: false, reply: 'Passed to the model as text only', latency_ms: 0 },
+    { v: 1, run_id: id, t: 400000, type: 'run_end', reason: 'timeout', milestones_reached: 2, steps: 30, elapsed_ms: 400000 },
+  ];
+  const f = frameAt(ev, 400000);
+  assert.equal(f.unmet, 'chota sa castle banao');
+  assert.equal(f.goal, 'a wooden cottage');
+  assert.equal(f.ladderStale, false);
+  assert.equal(f.won, false);
+});
