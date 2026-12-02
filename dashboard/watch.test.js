@@ -156,3 +156,18 @@ test('the model alone gets the words but no new goal: the finish says what the p
   assert.equal(f.ladderStale, false);
   assert.equal(f.won, false);
 });
+
+test('a goal change resets the old structure\'s score and dims a ladder that no longer applies', () => {
+  const id = 'harness-1-20261202T100000';
+  const ev = [
+    { v: 1, run_id: id, t: 0, type: 'run_start', mode: 'harness', model: 'm', seed: 1, run_index: 1, time_limit_s: 420, synthetic: false, task: 'house' },
+    { v: 1, run_id: id, t: 10, type: 'action_result', step: 1, action: { name: 'build', args: {} }, ok: false, duration_ms: 1, inventory_delta: {}, moved_blocks: 0, built: { placed: 4, total: 79 } },
+    { v: 1, run_id: id, t: 20, type: 'instruction', step: 2, text: 'make a stone pickaxe', from: 'console', accepted: true, goal: 'get stone pickaxe', reply: 'ok', latency_ms: 1 },
+  ];
+  const f = frameAt(ev, 30);
+  assert.equal(f.built, null);
+  assert.equal(f.ladderStale, true);
+  assert.equal(f.taskGoal, 'a wooden cottage');
+  const back = frameAt([...ev, { ...ev[2], t: 25, goal: 'the 5x5 cottage' }], 30);
+  assert.equal(back.ladderStale, false);
+});

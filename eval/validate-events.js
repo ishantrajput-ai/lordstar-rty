@@ -154,7 +154,11 @@ export function validateEvents(lines) {
     if (event.type === 'verification' && event.phase === 'pre' && event.verdict !== 'no_effect') {
       report('pre verification requires verdict=no_effect');
     }
-    if (event.type === 'instruction' && event.accepted === true) newGoal = true;
+    // only the harness turns an instruction into a new goal; the model alone just gets the words as text
+    if (event.type === 'instruction' && event.accepted === true) {
+      if (start?.mode === 'naive') report('naive instructions must have accepted=false');
+      else newGoal = true;
+    }
     if (event.type === 'milestone' && MILESTONES.includes(event.name)) {
       if (milestones.has(event.name)) report(`duplicate milestone ${event.name}`);
       milestones.add(event.name);

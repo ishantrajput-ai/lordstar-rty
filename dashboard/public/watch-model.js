@@ -49,6 +49,7 @@ export function frameAt(events, t) {
   const out = {
     core,
     goal: goalFor(start),
+    taskGoal: start ? goalFor(start) : null,
     label: sideLabel(start),
     mode: start?.mode,
     reached: [],
@@ -94,6 +95,7 @@ export function frameAt(events, t) {
         out.instruction = e;
         if (e.goal) out.goal = e.goal;
         out.unmet = null;
+        out.built = null; // the old structure's block count is not the new goal's score
       } else {
         out.unmet = e.text; // what the player asked for and this agent did not take on (shown at the finish)
       }
@@ -111,7 +113,9 @@ export function frameAt(events, t) {
   // thinking = a new step has started but its decision has not arrived yet
   out.thinking = !out.ended && lastStateStep > 0 && (!out.decision || out.decision.step < lastStateStep);
   // the task's ladder no longer describes the goal once the player switched to another structure or item
-  out.ladderStale = Boolean(out.instruction && !/cottage|house/i.test(out.instruction.goal || ''));
+  const g = out.instruction?.goal || '';
+  const sameAsTask = core.includes('house_roof') ? /cottage|house/i.test(g) : /stone pickaxe/i.test(g);
+  out.ladderStale = Boolean(out.instruction && !sameAsTask);
   if (out.stamp && t - out.stamp.t > (out.stamp.long ? INSTRUCTION_MS : STAMP_MS)) out.stamp = null;
   return out;
 }

@@ -15,7 +15,9 @@ function buildSide(slot) {
   const head = el('div', 'side-head');
   const title = el('h2', 'side-title');
   const result = el('span', 'side-result');
-  head.append(title, result);
+  const now = el('div', 'side-now'); // this agent's own current goal, once the player changed it (inside the head: the side is a 4-row grid)
+  now.hidden = true;
+  head.append(title, result, now);
 
   const screen = el('div', 'screen');
   const video = el('video');
@@ -43,13 +45,25 @@ function buildSide(slot) {
   });
   const stats = el('div', 'stats');
   root.append(head, screen, ladder, stats);
-  return { root, title, result, video, loading, stamp, thought, quote, act, finish, rungs, stats, events: [], meta: null, key: '' };
+  return { slot, now, root, title, result, video, loading, stamp, thought, quote, act, finish, rungs, stats, events: [], meta: null, key: '' };
 }
 
 // One selection = metadata, events and video of the SAME run, published together. A newer choice on the same side
 // cancels an older one still loading (so a fast click can never pair one run's video with another run's events).
 async function loadSide(side, id) {
   const gen = (side.gen = (side.gen || 0) + 1);
+  if (!id) {
+    // never fill a missing side with another task's run or with the other side's run
+    side.meta = null;
+    side.events = [];
+    side.key = '';
+    side.video.removeAttribute('src');
+    side.loading.hidden = false;
+    side.loading.textContent = side.slot === 'left' ? 'No LLM-only recording for this task yet' : 'No LLM + harness recording for this task yet';
+    updateHeader();
+    state.dirty = true;
+    return;
+  }
   const meta = state.runs.find((r) => r.id === id) || null;
   side.loading.hidden = false;
   side.loading.textContent = 'Loading video…';
@@ -90,7 +104,8 @@ function updateHeader() {
   const m = matchInfo(a, b);
   const task = document.querySelector('.task');
   task.classList.toggle('mismatch', !m.same);
-  task.firstChild.textContent = m.same ? 'Same model · same world · same goal: ' : `Not a matched pair (different ${m.diffs.join(', ')}) · goal: `;
+  task.firstChild.textContent = !a || !b ? 'One side has no recording · task: '
+    : m.same ? 'Same model · same world · same starting task: ' : `Not a matched pair (different ${m.diffs.join(', ')}) · task: `;
 }
 
 function videoTarget(side, t = state.t) {
@@ -145,11 +160,15 @@ function render(side) {
   if (f.stamp) side.stamp.append(el('b', null, f.stamp.title), ...(f.stamp.detail ? [el('span', null, f.stamp.detail)] : []));
 
   side.rungs[0]?.parentElement?.classList.toggle('stale', f.ladderStale);
+  side.rungs[0].parentElement.style.visibility = side.events.length ? '' : 'hidden'; // an empty side has no ladder
   side.rungs.forEach((li, i) => {
     li.textContent = CORE_LABEL[f.core[i]];
     li.classList.toggle('done', f.reached.includes(f.core[i]));
   });
-  document.querySelector('.task b').textContent = f.goal;
+  // the header names the task both runs started from; each side shows its own current goal below its title
+  if (f.taskGoal) document.querySelector('.task b').textContent = f.taskGoal;
+  side.now.hidden = !f.instruction;
+  side.now.textContent = f.instruction ? `Goal now (the player changed it): ${f.goal}` : '';
   const done = f.reached.length;
   // after the player changed the goal, the score is the new structure's verified blocks, not the old six steps
   side.result.textContent = f.ladderStale ? (f.built ? `${f.built.placed}/${f.built.total}` : '—') : `${done}/6`;
@@ -213,7 +232,10 @@ function recomputeDuration() {
 }
 
 function fillPicker(select, value) {
-  select.replaceChildren(...state.runs.map((r) => {
+  const none = el('option', null, '— no recording —');
+  none.value = '';
+  none.selected = !value;
+  select.replaceChildren(none, ...state.runs.map((r) => {
     const o = el('option', null, `${r.task || 'pickaxe'} · ${r.mode === 'naive' ? 'LLM only' : r.variant ? `harness (${r.variant})` : 'LLM + harness'} · ${r.id.slice(-6)}`);
     o.value = r.id;
     o.selected = r.id === value;
@@ -238,8 +260,9 @@ async function main() {
   }
   const params = new URLSearchParams(location.search);
   const pair = defaultPair(state.runs, params.get('task'));
-  const left = params.get('left') || pair.left || state.runs[0].id;
-  const right = params.get('right') || pair.right || state.runs.at(-1).id;
+  // a side with no matching recording stays empty and says so (no silent fallback to another task or the same run)
+  const left = params.get('left') || pair.left;
+  const right = params.get('right') || pair.right;
   state.sides = [buildSide('left'), buildSide('right')];
   stage.append(...state.sides.map((s) => s.root));
   fillPicker($('pick-left'), left);

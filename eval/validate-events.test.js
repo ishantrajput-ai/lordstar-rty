@@ -202,3 +202,11 @@ test('an accepted instruction replaces the goal: the run may complete without th
   assert.equal(validate(s, { ...said, accepted: false }, done).ok, false);
   assert.equal(validate(s, { ...said, from: 'somewhere' }, done).ok, false);
 });
+
+test('a naive run cannot use an instruction to skip its milestones', () => {
+  const said = event('instruction', 5, { step: 1, text: 'build a castle', from: 'console', accepted: true, reply: 'x', latency_ms: 0 });
+  const done = event('run_end', 10, { reason: 'completed', milestones_reached: 0, steps: 1, elapsed_ms: 10 });
+  const r = validate(start, said, done);
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some((e) => /naive instructions must have accepted=false/.test(e)));
+});

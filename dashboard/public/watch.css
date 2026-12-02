@@ -43,8 +43,8 @@ button, select, input { font: inherit; color: inherit; }
 .empty { grid-column: 1 / -1; align-self: center; text-align: center; color: var(--mute); }
 .empty code { color: var(--text); }
 
-.side { display: grid; grid-template-rows: auto 1fr auto auto; gap: 12px; min-height: 0; }
-.side-head { display: flex; align-items: baseline; justify-content: space-between; }
+.side { display: grid; grid-template-rows: auto 1fr auto auto; grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; min-width: 0; }
+.side-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
 .side-title { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
 .side[data-mode="harness"] .side-title::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 10px; vertical-align: middle; }
 .side[data-mode="naive"] .side-title::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mute); margin-right: 10px; vertical-align: middle; }
@@ -175,3 +175,5 @@ input[type="range"] { width: 100%; accent-color: var(--good); }
 /* the player switched the goal: the task's ladder is history, the new goal's blocks are the score */
 .stale { opacity: .35; }
 .finish .unmet { color: #c58cff; font-size: 13px; }
+.side-now { flex-basis: 100%; color: #c58cff; font-size: 13px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-now[hidden] { display: none; }
