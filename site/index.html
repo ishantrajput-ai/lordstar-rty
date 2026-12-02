@@ -12,7 +12,7 @@
 <body>
 <nav class="nav">
   <a class="brand" href="#top"><span class="mark"></span>LORDSTAR</a>
-  <div class="links"><a href="#lab">Try it</a><a href="#replay">Watch</a><a href="#harness">How it works</a><a class="gh" href="https://github.com/ishantrajput-ai/lordstar-rty">GitHub</a></div>
+  <div class="links"><a href="#try">Start a playtest</a><a href="#lab">Reports</a><a href="#replay">Watch</a><a href="#harness">How it works</a><a class="gh" href="https://github.com/ishantrajput-ai/lordstar-rty">GitHub</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -20,7 +20,7 @@
     <p class="kicker">RTY Buildathon #2 · Track 01 · roadtoycmu</p>
     <h1>The AI that playtests<br><span class="grad">your game.</span></h1>
     <p class="lede">Lordstar turns a free AI model into a game tester that plays your game, takes new orders mid-game, and tells you exactly what broke.</p>
-    <div class="cta"><a class="btn primary" href="#lab">Try it: get a playtest report</a><a class="btn" href="#replay">Watch it build a castle on request</a></div>
+    <div class="cta"><a class="btn primary" href="#try">Start a playtest ▶</a><a class="btn" href="#replay">Watch it build a castle on request</a></div>
     <div class="stats">
       <div><b>134 s</b><span>castle on request, 58/58 blocks verified</span></div>
       <div><b>0 / 3 → 3 / 3</b><span>model alone vs with Lordstar (stone pickaxe)</span></div>
@@ -36,6 +36,36 @@
     <p class="caption">The real blueprint the agent builds (from <code>src/build/blueprint.js</code>), placed in the order it verifies each block.</p>
   </div>
 </header>
+
+
+<section id="try" class="section flow">
+  <p class="kicker">Start a playtest</p>
+  <h2>Pick a game. Pick what to test. Watch the AI play. Get the report.</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Choose your game</b>
+      <div class="games" id="games">
+        <button class="game sel" data-game="minecraft"><b>Minecraft</b><span>Java 1.20.4 · adapter ready</span></button>
+        <button class="game" disabled><b>Your sandbox game</b><span>next adapter</span></button>
+        <button class="game" disabled><b>Your strategy game</b><span>next adapter</span></button>
+      </div>
+    </div>
+    <div class="step"><span class="n">2</span><b>Choose what to test</b>
+      <div class="games" id="tests">
+        <button class="game sel" data-run="harness-1-20261202T124011"><b>Order a castle mid-game</b><span>"ghar chhodo, chota sa castle banao" at 25 s</span></button>
+        <button class="game" data-run="harness-8-20261202T173933"><b>Build the cottage</b><span>79 blocks, door, closing shot</span></button>
+        <button class="game" data-run="harness-1-20261130T082035"><b>Craft a stone pickaxe</b><span>the 6-step survival ladder</span></button>
+      </div>
+    </div>
+    <div class="step"><span class="n">3</span><b>Run it</b><button class="btn primary big" id="start">Start playtest ▶</button><span class="hint">Replays a real session recorded on our laptop (the 9B model runs locally, offline). To play live on your machine: <a href="#run">one command</a>.</span></div>
+  </div>
+  <div class="session" id="session" hidden>
+    <div class="session-head"><span class="live" id="live">● PLAYING</span><b id="session-title"></b><span class="clock" id="session-clock">00:00</span></div>
+    <div class="session-grid">
+      <article class="side" id="side-session"></article>
+      <ol class="feed" id="feed"></ol>
+    </div>
+  </div>
+</section>
 
 <section class="band">
   <div class="problem">
@@ -108,7 +138,7 @@
   <div class="bias" id="biasbox"></div>
 </section>
 
-<section class="section run">
+<section class="section run" id="run">
   <h2>Run it yourself</h2>
   <p class="sub">Fully offline on a laptop (16 GB): Node 22, Java 17, Ollama. One-time setup is in the <a href="https://github.com/ishantrajput-ai/lordstar-rty#setup-about-15-minutes-once">README</a>.</p>
   <pre><code>git clone https://github.com/ishantrajput-ai/lordstar-rty.git && cd lordstar-rty

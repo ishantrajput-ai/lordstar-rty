@@ -241,6 +241,74 @@ async function main() {
   }
   list.firstChild.click();
 
+  // ---------- end to end: choose game -> choose test -> watch the AI play -> the report ----------
+  const pick = (box) => box.querySelector('.sel');
+  for (const box of [$('games'), $('tests')]) {
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      for (const o of box.children) o.classList.toggle('sel', o === b);
+    });
+  }
+  const session = { side: buildSide($('side-session')), t: 0, end: 0, running: false, seen: 0 };
+  const feedLine = (e) => {
+    const at = clock(e.t);
+    if (e.type === 'decision') return [`${at}`, `${e.source === 'llm' ? 'model' : 'harness'} → ${actionText(e.action)}`, e.repaired ? 'repaired' : e.think_ahead ? 'think-ahead' : ''];
+    if (e.type === 'instruction') return [`${at}`, `player: “${e.text}” → ${e.accepted ? 'new goal' : 'refused'}`, 'order'];
+    if (e.type === 'milestone') return [`${at}`, `✓ ${CORE_LABEL[e.name] || e.name.replaceAll('_', ' ')}`, 'milestone'];
+    if (e.type === 'verification' && e.phase === 'pre') return [`${at}`, `blocked: ${e.detail}`, 'blocked'];
+    if (e.type === 'stuck') return [`${at}`, `stuck → ${e.recovery.replaceAll('_', ' ')}`, 'stuck'];
+    if (e.type === 'action_result' && e.built) return [`${at}`, `world check: ${e.built.placed}/${e.built.total} blocks standing`, 'verified'];
+    if (e.type === 'run_end') return [`${at}`, `run ended: ${e.reason}`, e.reason === 'completed' ? 'milestone' : 'blocked'];
+    return null;
+  };
+  function sessionTick(now) {
+    if (!session.running) return;
+    session.t = Math.min(session.end, session.t + (now - session.last) * 14);
+    session.last = now;
+    const s = session.side;
+    const keep = replay.t;
+    replay.t = session.t;
+    renderSide(s);
+    replay.t = keep;
+    $('session-clock').textContent = clock(session.t);
+    while (session.seen < s.events.length && s.events[session.seen].t <= session.t) {
+      const line = feedLine(s.events[session.seen++]);
+      if (line) {
+        const li = el('li', line[2]);
+        li.append(el('time', null, line[0]), el('span', null, line[1]));
+        $('feed').prepend(li);
+      }
+    }
+    if (session.t >= session.end) {
+      session.running = false;
+      $('live').textContent = '● FINISHED · report ready';
+      $('live').classList.add('done');
+      const id = pick($('tests')).dataset.run;
+      for (const o of $('runs').children) o.classList.remove('sel');
+      showReport(s.events, id);
+      setTimeout(() => $('lab').scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
+      return;
+    }
+    requestAnimationFrame(sessionTick);
+  }
+  $('start').addEventListener('click', async () => {
+    const id = pick($('tests')).dataset.run;
+    const ev = await load(id);
+    session.side.events = ev;
+    session.t = 0;
+    session.seen = 0;
+    session.end = ev.at(-1).t;
+    session.running = true;
+    $('feed').replaceChildren();
+    $('session').hidden = false;
+    $('live').textContent = '● PLAYING';
+    $('live').classList.remove('done');
+    $('session-title').textContent = `Minecraft · ${pick($('tests')).querySelector('b').textContent} · ${ev[0].model}`;
+    $('session').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    requestAnimationFrame((t) => { session.last = t; sessionTick(t); });
+  });
+
   const bias = await (await fetch('data/bias.json')).json();
   $('biasbox').append(
     el('div', 'big', String(bias.differing)),
