@@ -1,0 +1,77 @@
+{"v":1,"run_id":"harness-2-20261201T100200","t":0,"type":"run_start","mode":"harness","model":"qwen3.5:9b","seed":42,"run_index":2,"time_limit_s":300,"synthetic":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":6399,"type":"decision","step":1,"source":"reflex","goal":"get wood","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":6399}
+{"v":1,"run_id":"harness-2-20261201T100200","t":9103,"type":"action_result","step":1,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":4179,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":9103,"type":"failure","step":1,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":9103,"type":"verification","step":1,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":9103,"type":"state","step":1,"pos":{"x":0,"y":64,"z":0},"health":20,"food":20,"inventory":{},"nearby_blocks":{"oak_log":10,"stone":30}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":13117,"type":"decision","step":2,"source":"curriculum","goal":"get wood","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4014}
+{"v":1,"run_id":"harness-2-20261201T100200","t":14517,"type":"action_result","step":2,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":5915,"inventory_delta":{"oak_log":4},"moved_blocks":12}
+{"v":1,"run_id":"harness-2-20261201T100200","t":14517,"type":"verification","step":2,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":14517,"type":"state","step":2,"pos":{"x":12,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":5,"stone":23}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":14517,"type":"milestone","step":2,"name":"log"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":20977,"type":"decision","step":3,"source":"reflex","goal":"make planks","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":6460}
+{"v":1,"run_id":"harness-2-20261201T100200","t":22010,"type":"action_result","step":3,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5475,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":22010,"type":"failure","step":3,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":22010,"type":"verification","step":3,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":22010,"type":"state","step":3,"pos":{"x":12,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":11,"stone":6}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":30414,"type":"decision","step":4,"source":"curriculum","goal":"make planks","action":{"name":"craft","args":{"item":"oak_planks","count":8}},"latency_ms":8404}
+{"v":1,"run_id":"harness-2-20261201T100200","t":30414,"type":"failure","step":4,"mode":"latency_stall","detail":"decision took 8404 ms","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":33633,"type":"action_result","step":4,"action":{"name":"craft","args":{"item":"oak_planks","count":8}},"ok":true,"duration_ms":2699,"inventory_delta":{"oak_log":-4,"oak_planks":8},"moved_blocks":3}
+{"v":1,"run_id":"harness-2-20261201T100200","t":33633,"type":"verification","step":4,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":33633,"type":"state","step":4,"pos":{"x":15,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":0,"stone":33}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":33633,"type":"milestone","step":4,"name":"planks"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":38174,"type":"decision","step":5,"source":"curriculum","goal":"make a crafting table","action":{"name":"craft","args":{"item":"crafting_table","count":1}},"latency_ms":4541}
+{"v":1,"run_id":"harness-2-20261201T100200","t":43505,"type":"action_result","step":5,"action":{"name":"craft","args":{"item":"crafting_table","count":1}},"ok":true,"duration_ms":4091,"inventory_delta":{"oak_planks":-4,"crafting_table":1},"moved_blocks":4}
+{"v":1,"run_id":"harness-2-20261201T100200","t":43505,"type":"verification","step":5,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":43505,"type":"state","step":5,"pos":{"x":19,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":20,"stone":22}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":43505,"type":"milestone","step":5,"name":"crafting_table"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":52010,"type":"decision","step":6,"source":"reflex","goal":"make a wooden pickaxe","action":{"name":"look_around","args":{}},"latency_ms":8505}
+{"v":1,"run_id":"harness-2-20261201T100200","t":52010,"type":"failure","step":6,"mode":"latency_stall","detail":"decision took 8505 ms","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":55210,"type":"action_result","step":6,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":3202,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":55210,"type":"failure","step":6,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":55210,"type":"verification","step":6,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":55210,"type":"state","step":6,"pos":{"x":19,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":11,"stone":15}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":59168,"type":"decision","step":7,"source":"reflex","goal":"make a wooden pickaxe","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":3958}
+{"v":1,"run_id":"harness-2-20261201T100200","t":60814,"type":"action_result","step":7,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":4322,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":60814,"type":"failure","step":7,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":60814,"type":"verification","step":7,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":60814,"type":"stuck","step":7,"signal":"same_state_2_steps","recovery":"replan_with_lesson"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":60814,"type":"memory_write","step":7,"kind":"lesson","text":"goto did nothing from this position; move first"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":60814,"type":"state","step":7,"pos":{"x":19,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":7,"stone":1}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":66504,"type":"decision","step":8,"source":"curriculum","goal":"make a wooden pickaxe","action":{"name":"craft","args":{"item":"wooden_pickaxe","count":1}},"latency_ms":5690}
+{"v":1,"run_id":"harness-2-20261201T100200","t":67890,"type":"action_result","step":8,"action":{"name":"craft","args":{"item":"wooden_pickaxe","count":1}},"ok":true,"duration_ms":1335,"inventory_delta":{"oak_planks":-3,"crafting_table":-1,"wooden_pickaxe":1},"moved_blocks":5}
+{"v":1,"run_id":"harness-2-20261201T100200","t":67890,"type":"verification","step":8,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":67890,"type":"state","step":8,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":6,"stone":34}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":67890,"type":"milestone","step":8,"name":"wooden_pickaxe"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":74866,"type":"decision","step":9,"source":"reflex","goal":"mine stone","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":6976}
+{"v":1,"run_id":"harness-2-20261201T100200","t":80708,"type":"action_result","step":9,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":3309,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":80708,"type":"failure","step":9,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":80708,"type":"verification","step":9,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":80708,"type":"state","step":9,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":19,"stone":1}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":88122,"type":"decision","step":10,"source":"curriculum","goal":"mine stone","action":{"name":"collect","args":{"block":"stone","count":3}},"latency_ms":7414}
+{"v":1,"run_id":"harness-2-20261201T100200","t":92318,"type":"action_result","step":10,"action":{"name":"collect","args":{"block":"stone","count":3}},"ok":true,"duration_ms":4168,"inventory_delta":{"oak_planks":-1,"cobblestone":3},"moved_blocks":6}
+{"v":1,"run_id":"harness-2-20261201T100200","t":92318,"type":"verification","step":10,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":92318,"type":"state","step":10,"pos":{"x":30,"y":64,"z":0},"health":20,"food":20,"inventory":{"wooden_pickaxe":1,"cobblestone":3},"nearby_blocks":{"oak_log":6,"stone":18}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":92318,"type":"milestone","step":10,"name":"cobblestone"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":99807,"type":"decision","step":11,"source":"reflex","goal":"make a stone pickaxe","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":7489}
+{"v":1,"run_id":"harness-2-20261201T100200","t":102045,"type":"action_result","step":11,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5850,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":102045,"type":"failure","step":11,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":102045,"type":"verification","step":11,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":102045,"type":"state","step":11,"pos":{"x":30,"y":64,"z":0},"health":20,"food":20,"inventory":{"wooden_pickaxe":1,"cobblestone":3},"nearby_blocks":{"oak_log":4,"stone":37}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":110857,"type":"decision","step":12,"source":"curriculum","goal":"make a stone pickaxe","action":{"name":"craft","args":{"item":"stone_pickaxe","count":1}},"latency_ms":8812}
+{"v":1,"run_id":"harness-2-20261201T100200","t":110857,"type":"failure","step":12,"mode":"latency_stall","detail":"decision took 8812 ms","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":111935,"type":"action_result","step":12,"action":{"name":"craft","args":{"item":"stone_pickaxe","count":1}},"ok":true,"duration_ms":3795,"inventory_delta":{"cobblestone":-3,"stone_pickaxe":1},"moved_blocks":5}
+{"v":1,"run_id":"harness-2-20261201T100200","t":111935,"type":"verification","step":12,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":111935,"type":"state","step":12,"pos":{"x":35,"y":64,"z":0},"health":20,"food":19,"inventory":{"wooden_pickaxe":1,"stone_pickaxe":1},"nearby_blocks":{"oak_log":4,"stone":18}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":111935,"type":"milestone","step":12,"name":"stone_pickaxe"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":115980,"type":"decision","step":13,"source":"reflex","goal":"build a furnace","action":{"name":"look_around","args":{}},"latency_ms":4045}
+{"v":1,"run_id":"harness-2-20261201T100200","t":120061,"type":"action_result","step":13,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":2781,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"harness-2-20261201T100200","t":120061,"type":"failure","step":13,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":true}
+{"v":1,"run_id":"harness-2-20261201T100200","t":120061,"type":"verification","step":13,"verdict":"no_effect","detail":"no state change after action"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":120061,"type":"state","step":13,"pos":{"x":35,"y":64,"z":0},"health":20,"food":19,"inventory":{"wooden_pickaxe":1,"stone_pickaxe":1},"nearby_blocks":{"oak_log":2,"stone":8}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":127867,"type":"decision","step":14,"source":"curriculum","goal":"build a furnace","action":{"name":"craft","args":{"item":"furnace","count":1}},"latency_ms":7806}
+{"v":1,"run_id":"harness-2-20261201T100200","t":128824,"type":"action_result","step":14,"action":{"name":"craft","args":{"item":"furnace","count":1}},"ok":true,"duration_ms":2055,"inventory_delta":{"wooden_pickaxe":-1,"furnace":1},"moved_blocks":14}
+{"v":1,"run_id":"harness-2-20261201T100200","t":128824,"type":"verification","step":14,"verdict":"effective","detail":"inventory changed as expected"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":128824,"type":"state","step":14,"pos":{"x":49,"y":64,"z":0},"health":20,"food":19,"inventory":{"stone_pickaxe":1,"furnace":1},"nearby_blocks":{"oak_log":3,"stone":26}}
+{"v":1,"run_id":"harness-2-20261201T100200","t":128824,"type":"milestone","step":14,"name":"furnace"}
+{"v":1,"run_id":"harness-2-20261201T100200","t":128824,"type":"run_end","reason":"completed","milestones_reached":7,"steps":14,"elapsed_ms":128824}

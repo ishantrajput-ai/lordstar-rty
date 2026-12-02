@@ -1,0 +1,154 @@
+{"v":1,"run_id":"naive-1-20261201T100100","t":0,"type":"run_start","mode":"naive","model":"qwen3.5:9b","seed":42,"run_index":1,"time_limit_s":300,"synthetic":true}
+{"v":1,"run_id":"naive-1-20261201T100100","t":8524,"type":"decision","step":1,"source":"llm","goal":"get wood","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":8524}
+{"v":1,"run_id":"naive-1-20261201T100100","t":8524,"type":"failure","step":1,"mode":"latency_stall","detail":"decision took 8524 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":12509,"type":"action_result","step":1,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5620,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":12509,"type":"failure","step":1,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":12509,"type":"failure","step":1,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":12509,"type":"state","step":1,"pos":{"x":0,"y":64,"z":0},"health":20,"food":20,"inventory":{},"nearby_blocks":{"oak_log":17,"stone":14}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":16301,"type":"decision","step":2,"source":"llm","goal":"get wood","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":3792}
+{"v":1,"run_id":"naive-1-20261201T100100","t":17459,"type":"action_result","step":2,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":5859,"inventory_delta":{"oak_log":4},"moved_blocks":14}
+{"v":1,"run_id":"naive-1-20261201T100100","t":17459,"type":"state","step":2,"pos":{"x":14,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":11,"stone":18}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":17459,"type":"milestone","step":2,"name":"log"}
+{"v":1,"run_id":"naive-1-20261201T100100","t":24287,"type":"decision","step":3,"source":"llm","goal":"make planks","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":6828}
+{"v":1,"run_id":"naive-1-20261201T100100","t":29130,"type":"action_result","step":3,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":4855,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":29130,"type":"failure","step":3,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":29130,"type":"state","step":3,"pos":{"x":14,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":9,"stone":34}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":35278,"type":"decision","step":4,"source":"llm","goal":"make planks","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":6148}
+{"v":1,"run_id":"naive-1-20261201T100100","t":36556,"type":"action_result","step":4,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":4696,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":36556,"type":"failure","step":4,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":36556,"type":"state","step":4,"pos":{"x":14,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":7,"stone":7}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":45456,"type":"decision","step":5,"source":"llm","goal":"make planks","action":{"name":"craft","args":{"item":"oak_planks","count":8}},"latency_ms":8900}
+{"v":1,"run_id":"naive-1-20261201T100100","t":45456,"type":"failure","step":5,"mode":"latency_stall","detail":"decision took 8900 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":46891,"type":"action_result","step":5,"action":{"name":"craft","args":{"item":"oak_planks","count":8}},"ok":true,"duration_ms":3173,"inventory_delta":{"oak_log":-4,"oak_planks":8},"moved_blocks":7}
+{"v":1,"run_id":"naive-1-20261201T100100","t":46891,"type":"state","step":5,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":2,"stone":5}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":46891,"type":"milestone","step":5,"name":"planks"}
+{"v":1,"run_id":"naive-1-20261201T100100","t":54642,"type":"decision","step":6,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":7751}
+{"v":1,"run_id":"naive-1-20261201T100100","t":55882,"type":"action_result","step":6,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3949,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":55882,"type":"failure","step":6,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":55882,"type":"state","step":6,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":5,"stone":24}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":61102,"type":"decision","step":7,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":5220}
+{"v":1,"run_id":"naive-1-20261201T100100","t":64567,"type":"action_result","step":7,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":4501,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":64567,"type":"failure","step":7,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":64567,"type":"state","step":7,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":3,"stone":35}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":70153,"type":"decision","step":8,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":5586}
+{"v":1,"run_id":"naive-1-20261201T100100","t":76134,"type":"action_result","step":8,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3320,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":76134,"type":"failure","step":8,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":76134,"type":"failure","step":8,"mode":"memory_loop","detail":"repeated collect 3x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":76134,"type":"state","step":8,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":5,"stone":37}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":82344,"type":"decision","step":9,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":6210}
+{"v":1,"run_id":"naive-1-20261201T100100","t":84053,"type":"action_result","step":9,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3057,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":84053,"type":"failure","step":9,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":84053,"type":"failure","step":9,"mode":"memory_loop","detail":"repeated collect 4x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":84053,"type":"state","step":9,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":0,"stone":28}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":88349,"type":"decision","step":10,"source":"llm","goal":"make a crafting table","action":{"name":"look_around","args":{}},"latency_ms":4296}
+{"v":1,"run_id":"naive-1-20261201T100100","t":91973,"type":"action_result","step":10,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":4658,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":91973,"type":"failure","step":10,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":91973,"type":"failure","step":10,"mode":"memory_loop","detail":"repeated look_around 5x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":91973,"type":"state","step":10,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":7,"stone":16}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":100030,"type":"decision","step":11,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":8057}
+{"v":1,"run_id":"naive-1-20261201T100100","t":100030,"type":"failure","step":11,"mode":"latency_stall","detail":"decision took 8057 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":103449,"type":"action_result","step":11,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3305,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":103449,"type":"failure","step":11,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":103449,"type":"failure","step":11,"mode":"memory_loop","detail":"repeated collect 6x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":103449,"type":"state","step":11,"pos":{"x":21,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":19,"stone":13}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":111816,"type":"decision","step":12,"source":"llm","goal":"make a crafting table","action":{"name":"craft","args":{"item":"crafting_table","count":1}},"latency_ms":8367}
+{"v":1,"run_id":"naive-1-20261201T100100","t":111816,"type":"failure","step":12,"mode":"latency_stall","detail":"decision took 8367 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":113693,"type":"action_result","step":12,"action":{"name":"craft","args":{"item":"crafting_table","count":1}},"ok":true,"duration_ms":5738,"inventory_delta":{"oak_planks":-4,"crafting_table":1},"moved_blocks":5}
+{"v":1,"run_id":"naive-1-20261201T100100","t":113693,"type":"state","step":12,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":14,"stone":8}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":113693,"type":"milestone","step":12,"name":"crafting_table"}
+{"v":1,"run_id":"naive-1-20261201T100100","t":117480,"type":"decision","step":13,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":3787}
+{"v":1,"run_id":"naive-1-20261201T100100","t":119808,"type":"action_result","step":13,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5095,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":119808,"type":"failure","step":13,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":119808,"type":"state","step":13,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":4,"stone":20}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":127468,"type":"decision","step":14,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":7660}
+{"v":1,"run_id":"naive-1-20261201T100100","t":130438,"type":"action_result","step":14,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2515,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":130438,"type":"failure","step":14,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":130438,"type":"state","step":14,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":4,"stone":35}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":135063,"type":"decision","step":15,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":4625}
+{"v":1,"run_id":"naive-1-20261201T100100","t":139393,"type":"action_result","step":15,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":4439,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":139393,"type":"failure","step":15,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":139393,"type":"failure","step":15,"mode":"memory_loop","detail":"repeated goto 3x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":139393,"type":"state","step":15,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":5,"stone":21}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":144745,"type":"decision","step":16,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":5352}
+{"v":1,"run_id":"naive-1-20261201T100100","t":146068,"type":"action_result","step":16,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2807,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":146068,"type":"failure","step":16,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":146068,"type":"failure","step":16,"mode":"memory_loop","detail":"repeated collect 4x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":146068,"type":"state","step":16,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":15,"stone":34}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":153824,"type":"decision","step":17,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":7756}
+{"v":1,"run_id":"naive-1-20261201T100100","t":155828,"type":"action_result","step":17,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":4365,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":155828,"type":"failure","step":17,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":155828,"type":"failure","step":17,"mode":"memory_loop","detail":"repeated goto 5x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":155828,"type":"state","step":17,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":2,"stone":30}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":163853,"type":"decision","step":18,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":8025}
+{"v":1,"run_id":"naive-1-20261201T100100","t":163853,"type":"failure","step":18,"mode":"latency_stall","detail":"decision took 8025 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":167580,"type":"action_result","step":18,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":5231,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":167580,"type":"failure","step":18,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":167580,"type":"failure","step":18,"mode":"memory_loop","detail":"repeated collect 6x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":167580,"type":"failure","step":18,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":167580,"type":"state","step":18,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":15,"stone":17}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":176553,"type":"decision","step":19,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":8973}
+{"v":1,"run_id":"naive-1-20261201T100100","t":176553,"type":"failure","step":19,"mode":"latency_stall","detail":"decision took 8973 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":182091,"type":"action_result","step":19,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":1821,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":182091,"type":"failure","step":19,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":182091,"type":"failure","step":19,"mode":"memory_loop","detail":"repeated goto 7x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":182091,"type":"state","step":19,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":17,"stone":32}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":191008,"type":"decision","step":20,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":8917}
+{"v":1,"run_id":"naive-1-20261201T100100","t":191008,"type":"failure","step":20,"mode":"latency_stall","detail":"decision took 8917 ms","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":196759,"type":"action_result","step":20,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":953,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":196759,"type":"failure","step":20,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":196759,"type":"failure","step":20,"mode":"memory_loop","detail":"repeated collect 8x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":196759,"type":"state","step":20,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":5,"stone":39}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":201584,"type":"decision","step":21,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":4825}
+{"v":1,"run_id":"naive-1-20261201T100100","t":207191,"type":"action_result","step":21,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5137,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":207191,"type":"failure","step":21,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":207191,"type":"failure","step":21,"mode":"memory_loop","detail":"repeated goto 9x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":207191,"type":"state","step":21,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":11,"stone":15}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":211714,"type":"decision","step":22,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4523}
+{"v":1,"run_id":"naive-1-20261201T100100","t":212654,"type":"action_result","step":22,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":851,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":212654,"type":"failure","step":22,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":212654,"type":"failure","step":22,"mode":"memory_loop","detail":"repeated collect 10x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":212654,"type":"failure","step":22,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":212654,"type":"failure","step":22,"mode":"no_progress","detail":"10 steps without a milestone","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":212654,"type":"state","step":22,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":15,"stone":4}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":218169,"type":"decision","step":23,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":5515}
+{"v":1,"run_id":"naive-1-20261201T100100","t":221524,"type":"action_result","step":23,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5960,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":221524,"type":"failure","step":23,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":221524,"type":"failure","step":23,"mode":"memory_loop","detail":"repeated goto 11x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":221524,"type":"state","step":23,"pos":{"x":26,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":11,"stone":20}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":227268,"type":"decision","step":24,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":5744}
+{"v":1,"run_id":"naive-1-20261201T100100","t":230867,"type":"action_result","step":24,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":1103,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":230867,"type":"failure","step":24,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":230867,"type":"failure","step":24,"mode":"memory_loop","detail":"repeated collect 12x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":230867,"type":"state","step":24,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":5,"stone":18}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":235357,"type":"decision","step":25,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":4490}
+{"v":1,"run_id":"naive-1-20261201T100100","t":240044,"type":"action_result","step":25,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":4692,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":240044,"type":"failure","step":25,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":240044,"type":"failure","step":25,"mode":"memory_loop","detail":"repeated goto 13x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":240044,"type":"state","step":25,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":2,"stone":36}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":244011,"type":"decision","step":26,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":3967}
+{"v":1,"run_id":"naive-1-20261201T100100","t":247862,"type":"action_result","step":26,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":1593,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":247862,"type":"failure","step":26,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":247862,"type":"failure","step":26,"mode":"memory_loop","detail":"repeated collect 14x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":247862,"type":"state","step":26,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":7,"stone":26}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":253905,"type":"decision","step":27,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":6043}
+{"v":1,"run_id":"naive-1-20261201T100100","t":256105,"type":"action_result","step":27,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":2583,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":256105,"type":"failure","step":27,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":256105,"type":"failure","step":27,"mode":"memory_loop","detail":"repeated goto 15x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":256105,"type":"state","step":27,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":6,"stone":1}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":263936,"type":"decision","step":28,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":7831}
+{"v":1,"run_id":"naive-1-20261201T100100","t":267659,"type":"action_result","step":28,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3922,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":267659,"type":"failure","step":28,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":267659,"type":"failure","step":28,"mode":"memory_loop","detail":"repeated collect 16x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":267659,"type":"state","step":28,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":11,"stone":12}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":272286,"type":"decision","step":29,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":4627}
+{"v":1,"run_id":"naive-1-20261201T100100","t":278049,"type":"action_result","step":29,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":4916,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":278049,"type":"failure","step":29,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":278049,"type":"failure","step":29,"mode":"memory_loop","detail":"repeated goto 17x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":278049,"type":"failure","step":29,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":278049,"type":"state","step":29,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":7,"stone":21}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":281873,"type":"decision","step":30,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":3824}
+{"v":1,"run_id":"naive-1-20261201T100100","t":285399,"type":"action_result","step":30,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":5531,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-1-20261201T100100","t":285399,"type":"failure","step":30,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":285399,"type":"failure","step":30,"mode":"memory_loop","detail":"repeated collect 18x","handled":false}
+{"v":1,"run_id":"naive-1-20261201T100100","t":285399,"type":"state","step":30,"pos":{"x":26,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":18,"stone":0}}
+{"v":1,"run_id":"naive-1-20261201T100100","t":285399,"type":"run_end","reason":"timeout","milestones_reached":3,"steps":30,"elapsed_ms":285399}

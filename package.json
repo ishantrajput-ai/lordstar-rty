@@ -1,0 +1,30 @@
+{
+  "name": "lordstar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A reliability harness that lets a free local 9B model play Minecraft like a careful player: every move checked, every result verified in the world.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fixtures": "node fixtures/make-fixtures.js",
+    "validate": "node eval/validate-events.js",
+    "dashboard": "node dashboard/server.js",
+    "preflight": "node eval/preflight.js",
+    "get-server": "node scripts/get-server.js",
+    "demo": "bash scripts/demo.sh",
+    "agent": "node src/run.js",
+    "test": "node --test",
+    "showcase": "bash scripts/showcase.sh",
+    "say": "node scripts/say.js"
+  },
+  "dependencies": {
+    "canvas": "^3.2.3",
+    "minecraft-data": "^3.119.0",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-viewer": "^1.33.0",
+    "vec3": "^0.2.0"
+  }
+}

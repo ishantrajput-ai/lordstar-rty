@@ -1,0 +1,144 @@
+{"v":1,"run_id":"naive-2-20261201T100200","t":0,"type":"run_start","mode":"naive","model":"qwen3.5:9b","seed":42,"run_index":2,"time_limit_s":300,"synthetic":true}
+{"v":1,"run_id":"naive-2-20261201T100200","t":4849,"type":"decision","step":1,"source":"llm","goal":"get wood","action":{"name":"look_around","args":{}},"latency_ms":4849}
+{"v":1,"run_id":"naive-2-20261201T100200","t":7888,"type":"action_result","step":1,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":5669,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":7888,"type":"failure","step":1,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":7888,"type":"state","step":1,"pos":{"x":0,"y":64,"z":0},"health":20,"food":20,"inventory":{},"nearby_blocks":{"oak_log":3,"stone":38}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":13211,"type":"decision","step":2,"source":"llm","goal":"get wood","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":5323}
+{"v":1,"run_id":"naive-2-20261201T100200","t":14184,"type":"action_result","step":2,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":3616,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":14184,"type":"failure","step":2,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":14184,"type":"state","step":2,"pos":{"x":0,"y":64,"z":0},"health":20,"food":20,"inventory":{},"nearby_blocks":{"oak_log":14,"stone":37}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":20085,"type":"decision","step":3,"source":"llm","goal":"get wood","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":5901}
+{"v":1,"run_id":"naive-2-20261201T100200","t":21192,"type":"action_result","step":3,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3158,"inventory_delta":{"oak_log":4},"moved_blocks":12}
+{"v":1,"run_id":"naive-2-20261201T100200","t":21192,"type":"state","step":3,"pos":{"x":12,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":0,"stone":21}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":21192,"type":"milestone","step":3,"name":"log"}
+{"v":1,"run_id":"naive-2-20261201T100200","t":26283,"type":"decision","step":4,"source":"llm","goal":"make planks","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":5091}
+{"v":1,"run_id":"naive-2-20261201T100200","t":29142,"type":"action_result","step":4,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3760,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":29142,"type":"failure","step":4,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":29142,"type":"state","step":4,"pos":{"x":12,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":19,"stone":25}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":32703,"type":"decision","step":5,"source":"llm","goal":"make planks","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":3561}
+{"v":1,"run_id":"naive-2-20261201T100200","t":34530,"type":"action_result","step":5,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":5687,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":34530,"type":"failure","step":5,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":34530,"type":"state","step":5,"pos":{"x":12,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":16,"stone":28}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":38908,"type":"decision","step":6,"source":"llm","goal":"make planks","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4378}
+{"v":1,"run_id":"naive-2-20261201T100200","t":43125,"type":"action_result","step":6,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":1973,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":43125,"type":"failure","step":6,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":43125,"type":"failure","step":6,"mode":"memory_loop","detail":"repeated collect 3x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":43125,"type":"failure","step":6,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":43125,"type":"state","step":6,"pos":{"x":12,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_log":4},"nearby_blocks":{"oak_log":18,"stone":22}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":48649,"type":"decision","step":7,"source":"llm","goal":"make planks","action":{"name":"craft","args":{"item":"oak_planks","count":8}},"latency_ms":5524}
+{"v":1,"run_id":"naive-2-20261201T100200","t":53964,"type":"action_result","step":7,"action":{"name":"craft","args":{"item":"oak_planks","count":8}},"ok":true,"duration_ms":3739,"inventory_delta":{"oak_log":-4,"oak_planks":8},"moved_blocks":12}
+{"v":1,"run_id":"naive-2-20261201T100200","t":53964,"type":"state","step":7,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":0,"stone":16}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":53964,"type":"milestone","step":7,"name":"planks"}
+{"v":1,"run_id":"naive-2-20261201T100200","t":62477,"type":"decision","step":8,"source":"llm","goal":"make a crafting table","action":{"name":"look_around","args":{}},"latency_ms":8513}
+{"v":1,"run_id":"naive-2-20261201T100200","t":62477,"type":"failure","step":8,"mode":"latency_stall","detail":"decision took 8513 ms","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":67361,"type":"action_result","step":8,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":2290,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":67361,"type":"failure","step":8,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":67361,"type":"state","step":8,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":0,"stone":39}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":73766,"type":"decision","step":9,"source":"llm","goal":"make a crafting table","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":6405}
+{"v":1,"run_id":"naive-2-20261201T100200","t":79106,"type":"action_result","step":9,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":2955,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":79106,"type":"failure","step":9,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":79106,"type":"state","step":9,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":15,"stone":34}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":84048,"type":"decision","step":10,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4942}
+{"v":1,"run_id":"naive-2-20261201T100200","t":86206,"type":"action_result","step":10,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2790,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":86206,"type":"failure","step":10,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":86206,"type":"failure","step":10,"mode":"memory_loop","detail":"repeated collect 3x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":86206,"type":"state","step":10,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":14,"stone":34}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":90367,"type":"decision","step":11,"source":"llm","goal":"make a crafting table","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4161}
+{"v":1,"run_id":"naive-2-20261201T100200","t":94930,"type":"action_result","step":11,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2966,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":94930,"type":"failure","step":11,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":94930,"type":"failure","step":11,"mode":"memory_loop","detail":"repeated collect 4x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":94930,"type":"state","step":11,"pos":{"x":24,"y":64,"z":0},"health":20,"food":20,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":16,"stone":7}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":102627,"type":"decision","step":12,"source":"llm","goal":"make a crafting table","action":{"name":"look_around","args":{}},"latency_ms":7697}
+{"v":1,"run_id":"naive-2-20261201T100200","t":105843,"type":"action_result","step":12,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":2974,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":105843,"type":"failure","step":12,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":105843,"type":"failure","step":12,"mode":"memory_loop","detail":"repeated look_around 5x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":105843,"type":"state","step":12,"pos":{"x":24,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":8},"nearby_blocks":{"oak_log":2,"stone":12}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":111798,"type":"decision","step":13,"source":"llm","goal":"make a crafting table","action":{"name":"craft","args":{"item":"crafting_table","count":1}},"latency_ms":5955}
+{"v":1,"run_id":"naive-2-20261201T100200","t":113789,"type":"action_result","step":13,"action":{"name":"craft","args":{"item":"crafting_table","count":1}},"ok":true,"duration_ms":1157,"inventory_delta":{"oak_planks":-4,"crafting_table":1},"moved_blocks":10}
+{"v":1,"run_id":"naive-2-20261201T100200","t":113789,"type":"state","step":13,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":17,"stone":39}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":113789,"type":"milestone","step":13,"name":"crafting_table"}
+{"v":1,"run_id":"naive-2-20261201T100200","t":117469,"type":"decision","step":14,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":3680}
+{"v":1,"run_id":"naive-2-20261201T100200","t":121431,"type":"action_result","step":14,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":5306,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":121431,"type":"failure","step":14,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":121431,"type":"state","step":14,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":16,"stone":14}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":125767,"type":"decision","step":15,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4336}
+{"v":1,"run_id":"naive-2-20261201T100200","t":130754,"type":"action_result","step":15,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2693,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":130754,"type":"failure","step":15,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":130754,"type":"failure","step":15,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":130754,"type":"state","step":15,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":8,"stone":16}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":138861,"type":"decision","step":16,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":8107}
+{"v":1,"run_id":"naive-2-20261201T100200","t":138861,"type":"failure","step":16,"mode":"latency_stall","detail":"decision took 8107 ms","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":141292,"type":"action_result","step":16,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":4464,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":141292,"type":"failure","step":16,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":141292,"type":"failure","step":16,"mode":"memory_loop","detail":"repeated collect 3x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":141292,"type":"failure","step":16,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":141292,"type":"state","step":16,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":11,"stone":19}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":145848,"type":"decision","step":17,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4556}
+{"v":1,"run_id":"naive-2-20261201T100200","t":147870,"type":"action_result","step":17,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3088,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":147870,"type":"failure","step":17,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":147870,"type":"failure","step":17,"mode":"memory_loop","detail":"repeated collect 4x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":147870,"type":"state","step":17,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":17,"stone":12}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":152372,"type":"decision","step":18,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4502}
+{"v":1,"run_id":"naive-2-20261201T100200","t":154471,"type":"action_result","step":18,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":4350,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":154471,"type":"failure","step":18,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":154471,"type":"failure","step":18,"mode":"memory_loop","detail":"repeated collect 5x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":154471,"type":"state","step":18,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":17,"stone":31}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":158739,"type":"decision","step":19,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"look_around","args":{}},"latency_ms":4268}
+{"v":1,"run_id":"naive-2-20261201T100200","t":163108,"type":"action_result","step":19,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":4518,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":163108,"type":"failure","step":19,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":163108,"type":"failure","step":19,"mode":"memory_loop","detail":"repeated look_around 6x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":163108,"type":"state","step":19,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":4,"stone":29}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":167568,"type":"decision","step":20,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"look_around","args":{}},"latency_ms":4460}
+{"v":1,"run_id":"naive-2-20261201T100200","t":170894,"type":"action_result","step":20,"action":{"name":"look_around","args":{}},"ok":true,"duration_ms":2055,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":170894,"type":"failure","step":20,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":170894,"type":"failure","step":20,"mode":"memory_loop","detail":"repeated look_around 7x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":170894,"type":"state","step":20,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":1,"stone":13}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":179679,"type":"decision","step":21,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":8785}
+{"v":1,"run_id":"naive-2-20261201T100200","t":179679,"type":"failure","step":21,"mode":"latency_stall","detail":"decision took 8785 ms","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":180599,"type":"action_result","step":21,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2328,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":180599,"type":"failure","step":21,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":180599,"type":"failure","step":21,"mode":"memory_loop","detail":"repeated collect 8x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":180599,"type":"state","step":21,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":10,"stone":16}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":188413,"type":"decision","step":22,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":7814}
+{"v":1,"run_id":"naive-2-20261201T100200","t":190187,"type":"action_result","step":22,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":4059,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":190187,"type":"failure","step":22,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":190187,"type":"failure","step":22,"mode":"memory_loop","detail":"repeated collect 9x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":190187,"type":"state","step":22,"pos":{"x":34,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":4,"crafting_table":1},"nearby_blocks":{"oak_log":10,"stone":1}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":194388,"type":"decision","step":23,"source":"llm","goal":"make a wooden pickaxe","action":{"name":"craft","args":{"item":"wooden_pickaxe","count":1}},"latency_ms":4201}
+{"v":1,"run_id":"naive-2-20261201T100200","t":200034,"type":"action_result","step":23,"action":{"name":"craft","args":{"item":"wooden_pickaxe","count":1}},"ok":true,"duration_ms":1477,"inventory_delta":{"oak_planks":-3,"crafting_table":-1,"wooden_pickaxe":1},"moved_blocks":11}
+{"v":1,"run_id":"naive-2-20261201T100200","t":200034,"type":"failure","step":23,"mode":"no_progress","detail":"10 steps without a milestone","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":200034,"type":"state","step":23,"pos":{"x":45,"y":64,"z":0},"health":20,"food":19,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":8,"stone":11}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":200034,"type":"milestone","step":23,"name":"wooden_pickaxe"}
+{"v":1,"run_id":"naive-2-20261201T100200","t":208177,"type":"decision","step":24,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":8143}
+{"v":1,"run_id":"naive-2-20261201T100200","t":208177,"type":"failure","step":24,"mode":"latency_stall","detail":"decision took 8143 ms","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":213313,"type":"action_result","step":24,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":896,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":213313,"type":"failure","step":24,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":213313,"type":"state","step":24,"pos":{"x":45,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":6,"stone":38}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":218247,"type":"decision","step":25,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":4934}
+{"v":1,"run_id":"naive-2-20261201T100200","t":220677,"type":"action_result","step":25,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":2732,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":220677,"type":"failure","step":25,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":220677,"type":"failure","step":25,"mode":"perception_error","detail":"believed target block was reachable","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":220677,"type":"state","step":25,"pos":{"x":45,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":12,"stone":25}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":226770,"type":"decision","step":26,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":6093}
+{"v":1,"run_id":"naive-2-20261201T100200","t":232627,"type":"action_result","step":26,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":2839,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":232627,"type":"failure","step":26,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":232627,"type":"failure","step":26,"mode":"memory_loop","detail":"repeated goto 3x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":232627,"type":"state","step":26,"pos":{"x":45,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":9,"stone":1}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":240871,"type":"decision","step":27,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":8244}
+{"v":1,"run_id":"naive-2-20261201T100200","t":240871,"type":"failure","step":27,"mode":"latency_stall","detail":"decision took 8244 ms","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":246179,"type":"action_result","step":27,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":3283,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":246179,"type":"failure","step":27,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":246179,"type":"failure","step":27,"mode":"memory_loop","detail":"repeated collect 4x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":246179,"type":"state","step":27,"pos":{"x":45,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":3,"stone":38}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":254441,"type":"decision","step":28,"source":"llm","goal":"keep trying","action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"latency_ms":8262}
+{"v":1,"run_id":"naive-2-20261201T100200","t":254441,"type":"failure","step":28,"mode":"latency_stall","detail":"decision took 8262 ms","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":256588,"type":"action_result","step":28,"action":{"name":"goto","args":{"x":12,"y":64,"z":-8}},"ok":true,"duration_ms":3342,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":256588,"type":"failure","step":28,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":256588,"type":"failure","step":28,"mode":"memory_loop","detail":"repeated goto 5x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":256588,"type":"state","step":28,"pos":{"x":45,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":7,"stone":19}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":263198,"type":"decision","step":29,"source":"llm","goal":"keep trying","action":{"name":"collect","args":{"block":"oak_log","count":4}},"latency_ms":6610}
+{"v":1,"run_id":"naive-2-20261201T100200","t":266662,"type":"action_result","step":29,"action":{"name":"collect","args":{"block":"oak_log","count":4}},"ok":true,"duration_ms":5979,"inventory_delta":{},"moved_blocks":0}
+{"v":1,"run_id":"naive-2-20261201T100200","t":266662,"type":"failure","step":29,"mode":"no_effect_action","detail":"inventory and position unchanged","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":266662,"type":"failure","step":29,"mode":"memory_loop","detail":"repeated collect 6x","handled":false}
+{"v":1,"run_id":"naive-2-20261201T100200","t":266662,"type":"state","step":29,"pos":{"x":45,"y":64,"z":0},"health":20,"food":18,"inventory":{"oak_planks":1,"wooden_pickaxe":1},"nearby_blocks":{"oak_log":5,"stone":28}}
+{"v":1,"run_id":"naive-2-20261201T100200","t":266662,"type":"run_end","reason":"timeout","milestones_reached":4,"steps":29,"elapsed_ms":266662}

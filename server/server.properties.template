@@ -1,0 +1,12 @@
+online-mode=false
+level-seed=__SEED__
+level-name=world
+difficulty=peaceful
+gamemode=survival
+spawn-protection=0
+view-distance=6
+simulation-distance=4
+max-players=4
+motd=Lordstar
+enable-rcon=false
+server-port=25565

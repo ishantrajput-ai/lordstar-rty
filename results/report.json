@@ -1,0 +1,123 @@
+{
+  "synthetic": false,
+  "batch": null,
+  "sample": "n = 3 runs each",
+  "counts": {
+    "naive": 3,
+    "harness": 3
+  },
+  "preliminary": false,
+  "veto_attempts": [
+    {
+      "attempt": 1,
+      "vetoes": 4
+    },
+    {
+      "attempt": 2,
+      "vetoes": 0
+    },
+    {
+      "attempt": 3,
+      "vetoes": 2
+    }
+  ],
+  "ablation": {
+    "preliminary": false,
+    "rows": [
+      {
+        "label": "Naive",
+        "n": 3,
+        "cells": [
+          "0/3",
+          "3 / 6 core",
+          "—"
+        ]
+      },
+      {
+        "label": "Full Lordstar",
+        "n": 3,
+        "cells": [
+          "3/3",
+          "6 / 6 core",
+          "82.13 s"
+        ]
+      },
+      {
+        "label": "no-planner",
+        "n": 3,
+        "cells": [
+          "0/3",
+          "3 / 6 core",
+          "—"
+        ]
+      },
+      {
+        "label": "plan-only",
+        "n": 3,
+        "cells": [
+          "0/3",
+          "3 / 6 core",
+          "—"
+        ]
+      }
+    ]
+  },
+  "model": "qwen3.5:9b",
+  "seed": "2024",
+  "time_limit_s": "300",
+  "naive_failures": {
+    "perception_error": "9",
+    "memory_loop": "0.33",
+    "latency_stall": "0",
+    "no_effect_action": "1.67",
+    "no_progress": "2.33"
+  },
+  "rows": [
+    {
+      "label": "Core six reached",
+      "cells": [
+        "0/3",
+        "3/3"
+      ]
+    },
+    {
+      "label": "Mean milestones",
+      "cells": [
+        "3 / 6 core",
+        "6 / 6 core"
+      ],
+      "detailCells": [
+        "0 / 4 stretch",
+        "0 / 4 stretch"
+      ]
+    },
+    {
+      "label": "Mean time to core six",
+      "cells": [
+        "—",
+        "82.13 s"
+      ]
+    },
+    {
+      "label": "Failure events per run",
+      "cells": [
+        "13.33",
+        "0.67"
+      ]
+    },
+    {
+      "label": "Unique flagged steps per run",
+      "cells": [
+        "12",
+        "0.67"
+      ]
+    },
+    {
+      "label": "Bad proposals vetoed per run",
+      "cells": [
+        "0",
+        "2"
+      ]
+    }
+  ]
+}

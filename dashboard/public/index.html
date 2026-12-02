@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Lordstar Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/matrix.js"></script>
+</head>
+<body data-view="compare">
+  <div class="bg" aria-hidden="true"></div>
+  <canvas class="matrix" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Lordstar dashboard">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="mark-hex" d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25z"/>
+        <path class="mark-star" d="M16 8.2l2.2 5.6 5.8.5-4.4 3.9 1.4 5.8L16 21l-5 3 1.4-5.8L8 14.3l5.8-.5z"/>
+      </svg>
+      <span class="wordmark">LORDSTAR</span>
+      <span class="build">AGENT HARNESS</span>
+    </a>
+    <nav aria-label="Dashboard views">
+      <button type="button" data-view="compare" aria-current="page"><kbd>1</kbd> Compare</button>
+      <button type="button" data-view="failures"><kbd>2</kbd> Failures</button>
+      <button type="button" data-view="learning"><kbd>3</kbd> Learning curve</button>
+      <button type="button" data-view="problem"><kbd>4</kbd> The problem</button>
+      <button type="button" data-view="result"><kbd>5</kbd> The harness + result</button>
+    </nav>
+    <div class="status">
+      <strong class="synthetic" id="synthetic" hidden>SYNTHETIC DATA</strong>
+      <span class="chip chip-local" title="The model runs on this laptop">LOCAL MODEL</span>
+      <span class="chip chip-offline" title="No cloud API, no internet needed">OFFLINE</span>
+      <span id="connection" role="status">Connecting</span>
+    </div>
+  </header>
+  <main>
+    <header class="view-heading">
+      <div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 id="title">Recorded vs Live</h1>
+        <p id="subtitle">Race to a stone pickaxe</p>
+        <p class="task-note">Classic tracks stone-pickaxe runs. <a href="/">Watch cottage recordings</a>.</p>
+      </div>
+      <div class="replay presenter-control" id="replay" hidden>
+        <label for="replay-speed">Playback</label>
+        <select id="replay-speed"></select>
+        <button type="button" id="pause"><kbd>Space</kbd> Pause</button>
+      </div>
+    </header>
+    <section id="compare" aria-label="Recorded vs live run comparison">
+      <div class="scoreboard" aria-label="Core milestones">
+        <div class="score">
+          <span class="score-name">Naive</span>
+          <strong id="naive-score">—/6</strong>
+          <span class="score-timer" id="naive-timer">—</span>
+        </div>
+        <span class="versus">VS</span>
+        <div class="score harness">
+          <span class="score-name">Lordstar</span>
+          <strong id="harness-score">—/6</strong>
+          <span class="score-timer" id="harness-timer">—</span>
+        </div>
+      </div>
+      <div class="columns" id="compare-panels"></div>
+    </section>
+    <section id="failures" aria-label="Failures" hidden></section>
+    <section id="learning" aria-label="Learning curve" hidden></section>
+    <section id="problem" aria-label="The problem" hidden></section>
+    <section id="result" aria-label="The harness and result" hidden></section>
+  </main>
+  <footer class="hud-strip" aria-hidden="true">
+    <span><i class="dot"></i> qwen on-device</span>
+    <span>no cloud api</span>
+    <span class="grow"></span>
+    <span><kbd>1</kbd>–<kbd>5</kbd> views</span>
+    <span><kbd>P</kbd> presenter</span>
+    <span><kbd>V</kbd> viewer focus</span>
+    <span><kbd>F</kbd> fullscreen</span>
+    <span><kbd>R</kbd> restart replay</span>
+  </footer>
+</body>
+</html>

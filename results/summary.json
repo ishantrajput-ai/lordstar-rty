@@ -1,0 +1,848 @@
+{
+  "synthetic": false,
+  "synthetic_excluded": 0,
+  "runs": [
+    {
+      "run_id": "naive-1-20261130T082035",
+      "mode": "naive",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 1,
+      "evaluation_id": "final-full-20261130T082035",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 10671
+        },
+        {
+          "name": "planks",
+          "t": 38980
+        },
+        {
+          "name": "crafting_table",
+          "t": 41298
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 26,
+      "elapsed_ms": 300353,
+      "failures_by_mode": {
+        "perception_error": 7,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0,
+        "no_progress": 2
+      },
+      "unique_flagged_steps": 8,
+      "handled_failures": 0,
+      "llm_calls": 26,
+      "avg_latency_ms": 1568.5,
+      "avg_decision_latency_ms": 1568.5,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 26,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "naive-2-20261130T082035",
+      "mode": "naive",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 2,
+      "evaluation_id": "final-full-20261130T082035",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 20298
+        },
+        {
+          "name": "planks",
+          "t": 22904
+        },
+        {
+          "name": "crafting_table",
+          "t": 51444
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 26,
+      "elapsed_ms": 300354,
+      "failures_by_mode": {
+        "perception_error": 8,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 1,
+        "no_progress": 2
+      },
+      "unique_flagged_steps": 10,
+      "handled_failures": 0,
+      "llm_calls": 26,
+      "avg_latency_ms": 1487.076923076923,
+      "avg_decision_latency_ms": 1487.076923076923,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 26,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "naive-3-20261130T082035",
+      "mode": "naive",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 3,
+      "evaluation_id": "final-full-20261130T082035",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 23949
+        },
+        {
+          "name": "planks",
+          "t": 26648
+        },
+        {
+          "name": "crafting_table",
+          "t": 28914
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 33,
+      "elapsed_ms": 300346,
+      "failures_by_mode": {
+        "perception_error": 12,
+        "memory_loop": 1,
+        "latency_stall": 0,
+        "no_effect_action": 4,
+        "no_progress": 3
+      },
+      "unique_flagged_steps": 18,
+      "handled_failures": 0,
+      "llm_calls": 33,
+      "avg_latency_ms": 1428.7272727272727,
+      "avg_decision_latency_ms": 1428.7272727272727,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 33,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "harness-1-20261130T082035",
+      "mode": "harness",
+      "variant": "full",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 1,
+      "evaluation_id": "final-full-20261130T082035",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 22635
+        },
+        {
+          "name": "planks",
+          "t": 25663
+        },
+        {
+          "name": "crafting_table",
+          "t": 32480
+        },
+        {
+          "name": "wooden_pickaxe",
+          "t": 37931
+        },
+        {
+          "name": "cobblestone",
+          "t": 60080
+        },
+        {
+          "name": "stone_pickaxe",
+          "t": 95204
+        }
+      ],
+      "milestones_reached": 6,
+      "core_reached": 6,
+      "time_to_core_ms": 95204,
+      "late_core_completion": false,
+      "steps": 14,
+      "elapsed_ms": 95204,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 1,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 1,
+      "handled_failures": 1,
+      "llm_calls": 13,
+      "avg_latency_ms": 2062.230769230769,
+      "avg_decision_latency_ms": 1914.9285714285713,
+      "pre_blocks": 4,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 13,
+        "reflex": 0,
+        "curriculum": 1
+      },
+      "llm_vs_code_decisions": {
+        "llm": 0.9285714285714286,
+        "reflex": 0,
+        "curriculum": 0.07142857142857142
+      }
+    },
+    {
+      "run_id": "harness-1-20261130T084111",
+      "mode": "harness",
+      "variant": "plan-only",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 1,
+      "evaluation_id": "final-plan-only-20261130T084111",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 13277
+        },
+        {
+          "name": "planks",
+          "t": 251890
+        },
+        {
+          "name": "crafting_table",
+          "t": 257132
+        },
+        {
+          "name": "wooden_pickaxe",
+          "t": 261230
+        },
+        {
+          "name": "cobblestone",
+          "t": 281835
+        }
+      ],
+      "milestones_reached": 5,
+      "core_reached": 5,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 18,
+      "elapsed_ms": 300353,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 0,
+      "handled_failures": 0,
+      "llm_calls": 17,
+      "avg_latency_ms": 1431.1764705882354,
+      "avg_decision_latency_ms": 1351.6666666666667,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 17,
+        "reflex": 0,
+        "curriculum": 1
+      },
+      "llm_vs_code_decisions": {
+        "llm": 0.9444444444444444,
+        "reflex": 0,
+        "curriculum": 0.05555555555555555
+      }
+    },
+    {
+      "run_id": "harness-1-20261130T085656",
+      "mode": "harness",
+      "variant": "no-planner",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 1,
+      "evaluation_id": "final-no-planner-20261130T085656",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 7770
+        },
+        {
+          "name": "planks",
+          "t": 52582
+        },
+        {
+          "name": "crafting_table",
+          "t": 55117
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 33,
+      "elapsed_ms": 300364,
+      "failures_by_mode": {
+        "perception_error": 11,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0,
+        "no_progress": 2
+      },
+      "unique_flagged_steps": 12,
+      "handled_failures": 13,
+      "llm_calls": 33,
+      "avg_latency_ms": 1480.5454545454545,
+      "avg_decision_latency_ms": 1480.5454545454545,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 33,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "harness-2-20261130T082035",
+      "mode": "harness",
+      "variant": "full",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 2,
+      "evaluation_id": "final-full-20261130T082035",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 14478
+        },
+        {
+          "name": "planks",
+          "t": 17813
+        },
+        {
+          "name": "crafting_table",
+          "t": 23734
+        },
+        {
+          "name": "wooden_pickaxe",
+          "t": 28848
+        },
+        {
+          "name": "cobblestone",
+          "t": 53506
+        },
+        {
+          "name": "stone_pickaxe",
+          "t": 59869
+        }
+      ],
+      "milestones_reached": 6,
+      "core_reached": 6,
+      "time_to_core_ms": 59869,
+      "late_core_completion": false,
+      "steps": 10,
+      "elapsed_ms": 59869,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 0,
+      "handled_failures": 0,
+      "llm_calls": 9,
+      "avg_latency_ms": 1768.6666666666667,
+      "avg_decision_latency_ms": 1591.8,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 9,
+        "reflex": 0,
+        "curriculum": 1
+      },
+      "llm_vs_code_decisions": {
+        "llm": 0.9,
+        "reflex": 0,
+        "curriculum": 0.1
+      }
+    },
+    {
+      "run_id": "harness-2-20261130T084111",
+      "mode": "harness",
+      "variant": "plan-only",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 2,
+      "evaluation_id": "final-plan-only-20261130T084111",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 23770
+        },
+        {
+          "name": "planks",
+          "t": 187978
+        },
+        {
+          "name": "crafting_table",
+          "t": 192880
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 17,
+      "elapsed_ms": 300361,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 1,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 1,
+      "handled_failures": 0,
+      "llm_calls": 17,
+      "avg_latency_ms": 1401.4705882352941,
+      "avg_decision_latency_ms": 1401.4705882352941,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 17,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "harness-2-20261130T085656",
+      "mode": "harness",
+      "variant": "no-planner",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 2,
+      "evaluation_id": "final-no-planner-20261130T085656",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 13922
+        },
+        {
+          "name": "planks",
+          "t": 17032
+        },
+        {
+          "name": "crafting_table",
+          "t": 19716
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 26,
+      "elapsed_ms": 300351,
+      "failures_by_mode": {
+        "perception_error": 5,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 1,
+        "no_progress": 2
+      },
+      "unique_flagged_steps": 7,
+      "handled_failures": 8,
+      "llm_calls": 26,
+      "avg_latency_ms": 1502.3076923076924,
+      "avg_decision_latency_ms": 1502.3076923076924,
+      "pre_blocks": 0,
+      "stuck_events": 1,
+      "decisions_by_source": {
+        "llm": 26,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "harness-3-20261130T082035",
+      "mode": "harness",
+      "variant": "full",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 3,
+      "evaluation_id": "final-full-20261130T082035",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 34634
+        },
+        {
+          "name": "planks",
+          "t": 39704
+        },
+        {
+          "name": "crafting_table",
+          "t": 45099
+        },
+        {
+          "name": "wooden_pickaxe",
+          "t": 50222
+        },
+        {
+          "name": "cobblestone",
+          "t": 82797
+        },
+        {
+          "name": "stone_pickaxe",
+          "t": 91316
+        }
+      ],
+      "milestones_reached": 6,
+      "core_reached": 6,
+      "time_to_core_ms": 91316,
+      "late_core_completion": false,
+      "steps": 13,
+      "elapsed_ms": 91316,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 1,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 1,
+      "handled_failures": 1,
+      "llm_calls": 12,
+      "avg_latency_ms": 1974.5,
+      "avg_decision_latency_ms": 1822.6153846153845,
+      "pre_blocks": 2,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 12,
+        "reflex": 0,
+        "curriculum": 1
+      },
+      "llm_vs_code_decisions": {
+        "llm": 0.9230769230769231,
+        "reflex": 0,
+        "curriculum": 0.07692307692307693
+      }
+    },
+    {
+      "run_id": "harness-3-20261130T084111",
+      "mode": "harness",
+      "variant": "plan-only",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 3,
+      "evaluation_id": "final-plan-only-20261130T084111",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 22529
+        }
+      ],
+      "milestones_reached": 1,
+      "core_reached": 1,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 6,
+      "elapsed_ms": 300360,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 0,
+      "handled_failures": 0,
+      "llm_calls": 6,
+      "avg_latency_ms": 1654.6666666666667,
+      "avg_decision_latency_ms": 1654.6666666666667,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "decisions_by_source": {
+        "llm": 6,
+        "reflex": 0,
+        "curriculum": 0
+      },
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    {
+      "run_id": "harness-3-20261130T085656",
+      "mode": "harness",
+      "variant": "no-planner",
+      "model": "qwen3.5:9b",
+      "seed": 2024,
+      "time_limit_s": 300,
+      "run_index": 3,
+      "evaluation_id": "final-no-planner-20261130T085656",
+      "synthetic": false,
+      "milestones": [
+        {
+          "name": "log",
+          "t": 93661
+        },
+        {
+          "name": "planks",
+          "t": 95979
+        },
+        {
+          "name": "crafting_table",
+          "t": 98286
+        }
+      ],
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "late_core_completion": false,
+      "steps": 26,
+      "elapsed_ms": 300418,
+      "failures_by_mode": {
+        "perception_error": 5,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 8,
+        "no_progress": 2
+      },
+      "unique_flagged_steps": 14,
+      "handled_failures": 15,
+      "llm_calls": 20,
+      "avg_latency_ms": 1545.4,
+      "avg_decision_latency_ms": 1188.7692307692307,
+      "pre_blocks": 0,
+      "stuck_events": 10,
+      "decisions_by_source": {
+        "llm": 20,
+        "reflex": 3,
+        "curriculum": 3
+      },
+      "llm_vs_code_decisions": {
+        "llm": 0.7692307692307693,
+        "reflex": 0.11538461538461539,
+        "curriculum": 0.11538461538461539
+      }
+    }
+  ],
+  "comparison": {
+    "naive": {
+      "runs": 3,
+      "core_completions": 0,
+      "late_core_completions": 0,
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "steps": 28.333333333333332,
+      "elapsed_ms": 300351,
+      "failures_by_mode": {
+        "perception_error": 9,
+        "memory_loop": 0.3333333333333333,
+        "latency_stall": 0,
+        "no_effect_action": 1.6666666666666667,
+        "no_progress": 2.3333333333333335
+      },
+      "unique_flagged_steps": 12,
+      "handled_failures": 0,
+      "llm_calls": 28.333333333333332,
+      "avg_latency_ms": 1494.7680652680654,
+      "avg_decision_latency_ms": 1489.3294117647058,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "llm_vs_code_decisions": {
+        "llm": 1,
+        "reflex": 0,
+        "curriculum": 0
+      }
+    },
+    "harness": {
+      "runs": 3,
+      "core_completions": 3,
+      "late_core_completions": 0,
+      "milestones_reached": 6,
+      "core_reached": 6,
+      "time_to_core_ms": 82129.66666666667,
+      "steps": 12.333333333333334,
+      "elapsed_ms": 82129.66666666667,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0.6666666666666666,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 0.6666666666666666,
+      "handled_failures": 0.6666666666666666,
+      "llm_calls": 11.333333333333334,
+      "avg_latency_ms": 1935.1324786324785,
+      "avg_decision_latency_ms": 1795.162162162162,
+      "pre_blocks": 6,
+      "stuck_events": 0,
+      "llm_vs_code_decisions": {
+        "llm": 0.918918918918919,
+        "reflex": 0,
+        "curriculum": 0.08108108108108109
+      }
+    }
+  },
+  "by_variant": {
+    "full": {
+      "runs": 3,
+      "core_completions": 3,
+      "late_core_completions": 0,
+      "milestones_reached": 6,
+      "core_reached": 6,
+      "time_to_core_ms": 82129.66666666667,
+      "steps": 12.333333333333334,
+      "elapsed_ms": 82129.66666666667,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0.6666666666666666,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 0.6666666666666666,
+      "handled_failures": 0.6666666666666666,
+      "llm_calls": 11.333333333333334,
+      "avg_latency_ms": 1935.1324786324785,
+      "avg_decision_latency_ms": 1795.162162162162,
+      "pre_blocks": 6,
+      "stuck_events": 0,
+      "llm_vs_code_decisions": {
+        "llm": 0.918918918918919,
+        "reflex": 0,
+        "curriculum": 0.08108108108108109
+      }
+    },
+    "no-planner": {
+      "runs": 3,
+      "core_completions": 0,
+      "late_core_completions": 0,
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "steps": 28.333333333333332,
+      "elapsed_ms": 300377.6666666667,
+      "failures_by_mode": {
+        "perception_error": 7,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 3,
+        "no_progress": 2
+      },
+      "unique_flagged_steps": 11,
+      "handled_failures": 12,
+      "llm_calls": 26.333333333333332,
+      "avg_latency_ms": 1509.4177156177157,
+      "avg_decision_latency_ms": 1397.9529411764706,
+      "pre_blocks": 0,
+      "stuck_events": 11,
+      "llm_vs_code_decisions": {
+        "llm": 0.9294117647058824,
+        "reflex": 0.03529411764705882,
+        "curriculum": 0.03529411764705882
+      }
+    },
+    "plan-only": {
+      "runs": 3,
+      "core_completions": 0,
+      "late_core_completions": 0,
+      "milestones_reached": 3,
+      "core_reached": 3,
+      "time_to_core_ms": null,
+      "steps": 13.666666666666666,
+      "elapsed_ms": 300358,
+      "failures_by_mode": {
+        "perception_error": 0,
+        "memory_loop": 0,
+        "latency_stall": 0,
+        "no_effect_action": 0.3333333333333333,
+        "no_progress": 0
+      },
+      "unique_flagged_steps": 0.3333333333333333,
+      "handled_failures": 0,
+      "llm_calls": 13.333333333333334,
+      "avg_latency_ms": 1495.7712418300655,
+      "avg_decision_latency_ms": 1416.658536585366,
+      "pre_blocks": 0,
+      "stuck_events": 0,
+      "llm_vs_code_decisions": {
+        "llm": 0.975609756097561,
+        "reflex": 0,
+        "curriculum": 0.024390243902439025
+      }
+    }
+  }
+}

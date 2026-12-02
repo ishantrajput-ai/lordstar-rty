@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Lordstar · LLM vs LLM + harness</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/watch.css">
+  <script type="module" src="/watch.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>LORDSTAR</div>
+    <div class="task">Same model · same world · same goal: <b>stone pickaxe</b></div>
+    <div class="clock" id="clock">00:00</div>
+  </header>
+
+  <main class="stage" id="stage">
+    <p class="empty" id="empty" hidden>No recorded runs yet. Record one with <code>node src/run.js --mode naive --viewer-port 3007 --record</code></p>
+  </main>
+
+  <footer class="controls">
+    <button type="button" id="play" aria-label="Play">Play</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline">
+    <div class="speeds" role="group" aria-label="Speed">
+      <button type="button" data-speed="1">1×</button>
+      <button type="button" data-speed="2">2×</button>
+      <button type="button" data-speed="4" aria-pressed="true">4×</button>
+    </div>
+    <select id="pick-left" aria-label="Left run"></select>
+    <select id="pick-right" aria-label="Right run"></select>
+  </footer>
+  <strong class="synthetic" id="synthetic" hidden>SYNTHETIC DATA</strong>
+</body>
+</html>
