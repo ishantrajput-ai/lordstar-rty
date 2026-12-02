@@ -113,10 +113,21 @@ export async function runHarness({ bot, cfg, log, classifier, tracker, deadline,
     }).catch(() => null);
     // the model proposes; the harness checks its reading against the words (a missed "rehne do" / "forget the X")
     const { reading, overruled } = checkReading(asked?.parsed, msg.text);
-    const d = decideGoal(reading, msg.text, { inventory: now.inventory, secondsLeft, current: instruction?.label ?? (task.target === 'house' ? 'the 5x5 cottage' : 'the stone pickaxe') });
+    const original = task.target === 'house' ? 'the 5x5 cottage' : 'the stone pickaxe';
+    const d = decideGoal(reading, msg.text, { inventory: now.inventory, secondsLeft, current: instruction?.label ?? original, original });
     if (overruled) d.notes = [`reading corrected: ${overruled}`, ...d.notes];
     let planText = '';
-    if (d.accepted) {
+    if (d.cancel) {
+      // back to the task's own goal (the event says so with accepted:true and goal = the original task)
+      goal = null;
+      instruction = null;
+      bot.lordstarBlueprint = null;
+      macro = [];
+      pending = null;
+      spec?.abort();
+      spec = null;
+      d.label = original;
+    } else if (d.accepted) {
       goal = d.goal;
       instruction = { text: msg.text, label: d.label };
       bot.lordstarBlueprint = goal.type === 'structure' ? { name: goal.name, plan: goal.plan } : null;
@@ -138,6 +149,8 @@ export async function runHarness({ bot, cfg, log, classifier, tracker, deadline,
   }
 
   while (Date.now() < deadline && !goalDone()) {
+    // too little time to start another action: stop here (a last fraction of a second once logged 1,738 empty steps)
+    if (deadline - Date.now() < 1000) break;
     if (bot.health <= 0) return 'died';
     if (bot.lordstarStop) break;
     step++;
@@ -210,7 +223,11 @@ export async function runHarness({ bot, cfg, log, classifier, tracker, deadline,
         let reply;
         if (attempt === 0 && ahead) {
           const waitFrom = performance.now();
-          reply = await ahead.promise; // usually already answered while the last action ran
+          // usually already answered while the last action ran; never waited for past the time limit
+          let cut;
+          reply = await Promise.race([ahead.promise, new Promise((r) => { cut = setTimeout(() => r({ parsed: null, raw: '', latency_ms: 0, timedOut: true }), Math.max(0, deadline - Date.now())); })]);
+          clearTimeout(cut);
+          if (reply.timedOut) ahead.abort();
           latencyMs += Math.round(performance.now() - waitFrom); // only the time the bot actually waited
           thoughtAhead = !reply.timedOut && !!reply.parsed;
         } else {
@@ -278,7 +295,7 @@ export async function runHarness({ bot, cfg, log, classifier, tracker, deadline,
           { role: 'user', content: buildPrompt({ state: { ...before, inventory: sim.inv }, goal: goalName(t2), plan: nextPlan, lastReport: `${actionKey(action)} -> EFFECTIVE (expected)`, lessons: notebook.promptLessons(), forbidden: stuck.forbidden(step + 1), showPlan: true, house: sim.house, instruction }) },
         ];
         const ctrl = new AbortController();
-        const promise = chatJSON({ host: cfg.ollamaHost, model: cfg.model, schema: stepSchema, messages, timeoutMs: LLM_TIMEOUT_MS, signal: ctrl.signal })
+        const promise = chatJSON({ host: cfg.ollamaHost, model: cfg.model, schema: stepSchema, messages, timeoutMs: Math.max(500, Math.min(LLM_TIMEOUT_MS, deadline - Date.now())), signal: ctrl.signal })
           .catch(() => ({ parsed: null, raw: '', latency_ms: 0, timedOut: true }));
         spec = { promise, abort: () => ctrl.abort(), planKey: planKey(nextPlan), tableNearby: sim.tableNearby, facts: factKey(sim.inv), verdict: null };
       }

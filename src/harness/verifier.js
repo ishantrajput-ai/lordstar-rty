@@ -203,8 +203,11 @@ export function postcheck(action, before, after, result, movedBlocks, house = nu
 
   if (action.name === 'collect') {
     const want = generic(a.block);
-    const gotWanted = Object.keys(g).some((k) => generic(k) === want);
-    if (gotWanted) return { verdict: 'effective', detail: `collected ${gainedText}` };
+    const got = Object.entries(g).filter(([k]) => generic(k) === want).reduce((n, [, v]) => n + v, 0);
+    const asked = Math.max(1, Number(a.count) || 1);
+    // fewer than asked is progress, not success (the plan and the stuck ladder must see the difference)
+    if (got > 0 && got < asked && !result.ok) return { verdict: 'partial', detail: `collected ${got} of ${asked} ${want}: ${result.error}` };
+    if (got > 0) return { verdict: 'effective', detail: `collected ${gainedText}${got < asked ? ` (${got} of ${asked})` : ''}` };
     if (gainedText) return { verdict: 'partial', detail: `expected ${want} but got ${gainedText}`, lesson: `collect(${a.block}) can return unrelated items (${gainedText}); judge by inventory, not by "ok".` };
     return { verdict: 'no_effect', detail: `nothing collected for ${a.block}`, lesson: `collect(${a.block}) may do nothing when no ${a.block} is reachable; explore to new terrain.` };
   }

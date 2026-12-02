@@ -426,6 +426,7 @@ async function place(bot, { block }) {
   const item = bot.inventory.items().find((i) => i.name === name);
   if (!item) return { ok: false, error: 'not_in_inventory' };
   await bot.equip(item, 'hand');
+  if (timeUp(bot)) return { ok: false, error: 'interrupted' }; // the player changed the goal while we were equipping
   const base = bot.entity.position.floored();
   const ring = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]];
   for (const dy of [0, 1, -1]) {
@@ -435,6 +436,7 @@ async function place(bot, { block }) {
       // grass, flowers and air are all replaceable; liquids are not
       const free = (b) => b && b.boundingBox === 'empty' && !['water', 'lava'].includes(b.name);
       if (ground && ground.boundingBox === 'block' && free(spot)) {
+        if (timeUp(bot)) return { ok: false, error: 'interrupted' };
         try {
           await bot.placeBlock(ground, new Vec3(0, 1, 0));
           return { ok: true };

@@ -25,8 +25,8 @@ export const MILESTONES = [
 export const CORE_SIX = MILESTONES.slice(0, 6).map(([name]) => name);
 
 const sum = (inv, suffix) => Object.entries(inv).filter(([k]) => k.endsWith(suffix)).reduce((a, [, v]) => a + v, 0);
-/** Logs can only stand in for pillar blocks; planks fit anywhere. */
-export const woodReady = (inv, w) => sum(inv, '_planks') + Math.min(sum(inv, '_log'), w.frameLeft || 0) >= (w.frameLeft || 0) + (w.plankLeft || 0);
+/** The builder's rule (src/build/builder.js PART_OK): pillars are logs, walls and roof are planks; neither stands in for the other. */
+export const woodReady = (inv, w) => sum(inv, '_log') >= (w.frameLeft || 0) && sum(inv, '_planks') >= (w.plankLeft || 0);
 
 export class MilestoneTracker {
   /** @param {string[]} core the milestones that complete the task (default: the stone-pickaxe ladder) */
@@ -66,6 +66,7 @@ const PERCEPTION_ERRORS = new Set(['no_block_nearby', 'missing_ingredients', 'no
 export class FailureClassifier {
   constructor() {
     this.recentKeys = [];
+    this.recentChanged = [];
     this.sinceMilestone = 0;
   }
 
@@ -80,6 +81,8 @@ export class FailureClassifier {
     if (this.recentKeys.length > 3) this.recentKeys.shift();
 
     const changed = Object.keys(s.inventoryDelta || {}).length > 0 || (s.movedBlocks || 0) >= 1;
+    this.recentChanged.push(changed);
+    if (this.recentChanged.length > 3) this.recentChanged.shift();
 
     if (s.latencyMs > 8000) out.push({ mode: 'latency_stall', detail: `decision took ${s.latencyMs} ms` });
 
@@ -89,8 +92,8 @@ export class FailureClassifier {
       out.push({ mode: 'perception_error', detail: `believed action was possible, but: ${s.result.error}` });
     }
 
-    const looped = this.recentKeys.length === 3 && this.recentKeys.every((k) => k === key);
-    if (looped && !changed) out.push({ mode: 'memory_loop', detail: `repeated ${key} 3 times with no effect` });
+    const looped = this.recentKeys.length === 3 && this.recentKeys.every((k) => k === key) && this.recentChanged.every((c) => !c);
+    if (looped) out.push({ mode: 'memory_loop', detail: `repeated ${key} 3 times with no effect` });
 
     if (s.gotMilestone) this.sinceMilestone = 0;
     else {

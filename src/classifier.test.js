@@ -60,3 +60,20 @@ test('slow decisions are latency_stall; 10 flat steps are no_progress', () => {
   for (let i = 0; i < 9; i++) last = c.classify(step({ inventoryDelta: { a: 1 }, action: { name: 'x', args: { i } } }));
   assert.ok(last.some((f) => f.mode === 'no_progress'));
 });
+
+test('three identical moves are a memory loop only when none of them changed anything', async () => {
+  const { FailureClassifier } = await import('./classifier.js');
+  const c = new FailureClassifier();
+  const step = (delta) => c.classify({ action: { name: 'collect', args: { block: 'log' } }, result: { ok: true }, inventoryDelta: delta, movedBlocks: 0, latencyMs: 100 });
+  step({ oak_log: 1 });
+  step({ oak_log: 1 });
+  assert.equal(step({}).some((f) => f.mode === 'memory_loop'), false);
+  step({});
+  assert.equal(step({}).some((f) => f.mode === 'memory_loop'), true);
+});
+
+test('house wood is ready only with real logs for the pillars and planks for the walls', async () => {
+  const { woodReady } = await import('./classifier.js');
+  assert.equal(woodReady({ oak_planks: 78 }, { frameLeft: 12, plankLeft: 66 }), false);
+  assert.equal(woodReady({ oak_planks: 66, oak_log: 12 }, { frameLeft: 12, plankLeft: 66 }), true);
+});

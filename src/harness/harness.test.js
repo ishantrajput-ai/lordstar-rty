@@ -153,3 +153,9 @@ test('ablation: without recipe knowledge, craft and tool rules are not applied',
   assert.equal(r.ok, true);
   assert.equal(precheck({ name: 'collect', args: { block: 'stone', count: 3 } }, ctx({ knowledge: false })).ok, true);
 });
+
+test('a short collection is partial, not effective', () => {
+  const v = postcheck({ name: 'collect', args: { block: 'log', count: 30 } }, { inventory: {} }, { inventory: { oak_log: 1 } }, { ok: false, error: 'unreachable' }, 3);
+  assert.equal(v.verdict, 'partial');
+  assert.equal(postcheck({ name: 'collect', args: { block: 'log', count: 3 } }, { inventory: {} }, { inventory: { oak_log: 3 } }, { ok: true }, 3).verdict, 'effective');
+});

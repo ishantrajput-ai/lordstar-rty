@@ -37,6 +37,15 @@ export function loadConfig(argv = process.argv.slice(2)) {
   if (values.variant && !['full', 'no-planner', 'plan-only'].includes(values.variant)) throw new Error(`--variant must be full|no-planner|plan-only, got ${values.variant}`);
   if (!['pickaxe', 'house'].includes(values.task)) throw new Error(`--task must be pickaxe|house, got ${values.task}`);
   if (!['naive', 'harness'].includes(values.mode)) throw new Error(`--mode must be naive|harness, got ${values.mode}`);
+  const int = (name, lo) => {
+    const n = Number(values[name]);
+    if (!Number.isInteger(n) || n < lo) throw new Error(`--${name} must be an integer >= ${lo}, got ${values[name]}`);
+    return n;
+  };
+  int('seed', -(2 ** 31));
+  int('time-limit-s', 1);
+  int('run-index', 1);
+  if (values['run-id'] && !/^(naive|harness)-[1-9]\d*-\d{8}T\d{6}$/.test(values['run-id'])) throw new Error(`--run-id must look like harness-1-20261202T170000, got ${values['run-id']}`);
   const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15);
   const runIndex = Number(values['run-index']);
   return {

@@ -130,7 +130,12 @@ try {
   // Outro for the camera, AFTER run_end so it is never counted as playing time: step back and look at the house.
   if (reason === 'completed' && bot?.lordstarHouse) {
     await new Promise((r) => setTimeout(r, 600)); // a skill still running notices lordstarStop and lets go first
+    // the agent has returned: let the camera walk back for the closing shot (bounded below), then stop for good
+    bot.lordstarStop = false;
+    bot.lordstarInterrupt = false;
+    bot.lordstarDeadline = Date.now() + 10000;
     await Promise.race([admire(bot, bot.lordstarHouse.plan, bot.lordstarHouse.origin), new Promise((r) => setTimeout(r, 10000))]).catch(() => {});
+    bot.lordstarStop = true;
   }
   if (recorder) {
     await new Promise((r) => setTimeout(r, cfg.task === 'house' && reason === 'completed' ? 3000 : 1500)); // keep the final moment on video
